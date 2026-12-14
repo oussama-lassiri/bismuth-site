@@ -159,7 +159,9 @@
   }
 
   function loadFilm() {
-    const src = narrow.matches ? film.dataset.tall : film.dataset.wide;
+    const night = document.documentElement.dataset.theme === 'dark';
+    const src = night ? (narrow.matches ? film.dataset.portrait : film.dataset.night) :
+      (narrow.matches ? film.dataset.tall : film.dataset.wide);
     if (film.getAttribute('src') === src) return;
     if (reelReady) returnAt = film.currentTime;
     reelReady = false;
@@ -219,13 +221,15 @@
       message('Film unavailable. Showing a live scene.')
     }
   };
-  narrow.onchange = () => {
+  function updateReel() {
     if (!live && film.hasAttribute('src') && !failed) {
       loadFilm();
       sync()
     }
     requestDraw();
   };
+  narrow.addEventListener('change', updateReel);
+  document.addEventListener('themechange', updateReel);
 
   function mountRenderer(fallback = false) {
     const canvas = one('#form-view');

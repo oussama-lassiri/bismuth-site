@@ -5,15 +5,18 @@
 <title>Project · Bismuth</title><meta name="description" content="Bismuth’s scope, source availability, documentation version and contribution guidance.">
 <meta property="og:title" content="Project · Bismuth"><meta property="og:description" content="Bismuth’s scope, source availability, documentation version and contribution guidance.">
 <meta name="theme-color" content="#f8f9fc">
+<script src="../assets/theme.js"></script>
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/machine.css"><link rel="stylesheet" href="../assets/atlas.css">
 <script defer src="../assets/index.js"></script><script defer src="../assets/site.js"></script>
+<link rel="stylesheet" href="../assets/guide.css"><link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body class="project"><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top"><div class="identity"><a class="brand" aria-label="Bismuth home" href="../"><img src="../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a></div><nav id="nav" aria-label="Main"><a href="../docs/" >Docs</a><a href="../reference/" >API reference</a><a href="../examples/" >Examples</a><a href="../lab/" >Matrix Lab</a><a href="../benchmarks/" >Benchmarks</a><a href="../project/" aria-current="page">Project</a></nav>
 <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg><span>Search docs</span><kbd>/</kbd></button>
+<button id="theme" aria-label="Dark theme" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg></button>
 <a class="get-started" href="../docs/">Get started <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
 <main id="main"><article class="wrap inner project-info"><h1>About Bismuth</h1>
@@ -21,8 +24,8 @@
        <h2 id="source">Source access</h2><p>This is a source preview. If you have access, start with the source tree in a folder named <code>bismuth</code>. The crate is unpublished. You can <a href="../lab/#lab">try the matrix example</a> without the source.</p>
        <p><a href="../docs/">Build from source</a> or <a href="../examples/">download the example programs</a>. The example archive contains clients and a Cargo manifest. It requires a separate Bismuth checkout.</p>
        <h2 id="version">Documentation version</h2>
-       <p>The examples and signature index target snapshot <code>a018adea33ca959a8f7b9ed35da68dd3632a4c92</code>. This is a development version. Cargo’s package version is <code>0.0.0</code>. Interfaces can change before a public release.</p>
-       <p>The reference covers the main dense Rust operations, selected lattice interfaces and all 25 declarations in the C header. To generate the complete Rust module documentation, run the following in a source checkout.</p>
+       <p>The examples and signature index target snapshot <code>e7d156fb1db2216328df3bae1c398fda2a09baa4</code>. This is a development version. Cargo’s package version is <code>0.0.0</code>. Interfaces can change before a public release.</p>
+       <p>The <a href="../reference/">reference</a> indexes the numeric Rust API with default features disabled, the CPU C and Fortran interface and the separate CUDA exports. The <a href="../docs/operations/">task index</a> connects every declaration to a calculation. Benchmark-only OpenBLAS bindings are excluded. To generate the complete Rust module documentation, run the following in a source checkout.</p>
        <div class="listing"><div class="code-head"><span>Terminal</span>
         <button data-copy title="Copy code" aria-label="Copy Terminal"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
         <pre tabindex="0"><code>cargo doc --lib --no-deps --no-default-features --open</code></pre></div>
@@ -31,10 +34,10 @@
        <p>For a C or Fortran application, check <a href="../reference/?lang=C">which symbols are available</a>. Test the precisions, integer widths and layouts you actually use before changing a linked library.</p>
        <h2 id="contributing">Contributing</h2><p>Public source access and a license are still pending. Keep a minimal reproducer ready for the public issue tracker. If you already have repository access, use the project’s existing review process.</p>
        <p>For a correctness issue include a small failing example, storage order, leading dimensions, expected output and measured residual. For a performance report include the CPU, thread budget, build flags, problem sizes, seed and repeated timings. Explain the cost of the proposed change on other shapes.</p>
-       <h2 id="credits">Site credits</h2><p>The Matrix Lab display uses parametric geometry rendered in your browser. The homepage uses numerical samples generated by <a href="../assets/field.rs" download="main.rs">a Rust program</a> using Bismuth. The opening film traces illuminated layers through the first height grid. Scene studio generates its own parametric surfaces in the browser. <a href="../assets/fold.mp4" download>Download the 18-second film</a> or its <a href="../assets/fold-tall.mp4" download>portrait edition</a>. Typefaces include <a href="../assets/newsreader.txt">Newsreader</a>, <a href="../assets/schibstedgrotesk.txt">Schibsted Grotesk</a>, <a href="../assets/manrope-OFL.txt">Manrope</a> and <a href="../assets/ibmplexmono-license.txt">IBM Plex Mono</a>, distributed under the SIL Open Font License.</p></article></main>
+       <h2 id="credits">Site credits</h2><p>The Matrix Lab display uses parametric geometry rendered in your browser. The homepage uses numerical samples generated by <a href="../assets/field.rs" download="main.rs">a Rust program</a> using Bismuth. The opening film traces illuminated layers through the first height grid. Scene studio generates its own parametric surfaces in the browser. Download the 18-second film in <a href="../assets/fold.mp4" download>daylight</a> or <a href="../assets/fold-night.mp4" download>at night</a>. Portrait films are available in <a href="../assets/fold-tall.mp4" download>light</a> and <a href="../assets/fold-night-tall.mp4" download>dark</a> editions. Typefaces include <a href="../assets/newsreader.txt">Newsreader</a>, <a href="../assets/schibstedgrotesk.txt">Schibsted Grotesk</a>, <a href="../assets/manrope-OFL.txt">Manrope</a> and <a href="../assets/ibmplexmono-license.txt">IBM Plex Mono</a>, distributed under the SIL Open Font License.</p></article></main>
 <footer><div class="wrap"><div><a class="brand" aria-label="Bismuth home" href="../"><img src="../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a><p>Dense linear algebra for Rust.</p></div>
 <nav aria-label="Footer"><a href="../docs/">Get started</a><a href="../project/#contributing">Contributing</a><a href="../project/#source">Source access</a>
-<a href="../project/#version">Version a018adea</a></nav></div></footer>
+<a href="../project/#version">Version e7d156fb</a></nav></div></footer>
 <dialog id="finder" aria-label="Search documentation"><div class="search-bar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg>
 <input id="query" type="search" autocomplete="off" aria-label="Search all guides, examples and APIs" placeholder="Search guides, examples and APIs">
 <button data-close aria-label="Close search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div>

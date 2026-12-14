@@ -5,18 +5,21 @@
 <title>Examples · Bismuth</title><meta name="description" content="Download working Rust and C programs for matrix multiplication, linear systems and lattice QCD.">
 <meta property="og:title" content="Examples · Bismuth"><meta property="og:description" content="Download working Rust and C programs for matrix multiplication, linear systems and lattice QCD.">
 <meta name="theme-color" content="#f8f9fc">
+<script src="../assets/theme.js"></script>
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/machine.css"><link rel="stylesheet" href="../assets/atlas.css">
 <script defer src="../assets/index.js"></script><script defer src="../assets/site.js"></script>
+<link rel="stylesheet" href="../assets/guide.css"><link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body class="examples"><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top"><div class="identity"><a class="brand" aria-label="Bismuth home" href="../"><img src="../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a></div><nav id="nav" aria-label="Main"><a href="../docs/" >Docs</a><a href="../reference/" >API reference</a><a href="../examples/" aria-current="page">Examples</a><a href="../lab/" >Matrix Lab</a><a href="../benchmarks/" >Benchmarks</a><a href="../project/" >Project</a></nav>
 <button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg><span>Search docs</span><kbd>/</kbd></button>
+<button id="theme" aria-label="Dark theme" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg></button>
 <a class="get-started" href="../docs/">Get started <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
-<main id="main"><section class="wrap inner"><svg class="engraving-print" aria-hidden="true" viewBox="0 0 220 130" fill="none" stroke="currentColor" stroke-width="1.02"><ellipse rx="23" ry="51" transform="translate(51.00 66.00) rotate(60.00)"/><ellipse rx="23" ry="51" transform="translate(54.52 65.67) rotate(56.36)"/><ellipse rx="23" ry="51" transform="translate(58.03 65.33) rotate(52.73)"/><ellipse rx="23" ry="51" transform="translate(61.55 65.00) rotate(49.09)"/><ellipse rx="23" ry="51" transform="translate(65.06 64.67) rotate(45.45)"/><ellipse rx="23" ry="51" transform="translate(68.58 64.33) rotate(41.82)"/><ellipse rx="23" ry="51" transform="translate(72.09 64.00) rotate(38.18)"/><ellipse rx="23" ry="51" transform="translate(75.61 63.67) rotate(34.55)"/><ellipse rx="23" ry="51" transform="translate(79.12 63.33) rotate(30.91)"/><ellipse rx="23" ry="51" transform="translate(82.64 63.00) rotate(27.27)"/><ellipse rx="23" ry="51" transform="translate(86.15 62.67) rotate(23.64)"/><ellipse rx="23" ry="51" transform="translate(89.67 62.33) rotate(20.00)"/><ellipse rx="23" ry="51" transform="translate(93.18 62.00) rotate(16.36)"/><ellipse rx="23" ry="51" transform="translate(96.70 61.67) rotate(12.73)"/><ellipse rx="23" ry="51" transform="translate(100.21 61.33) rotate(9.09)"/><ellipse rx="23" ry="51" transform="translate(103.73 61.00) rotate(5.45)"/><ellipse rx="23" ry="51" transform="translate(107.24 60.67) rotate(1.82)"/><ellipse rx="23" ry="51" transform="translate(110.76 60.33) rotate(-1.82)"/><ellipse rx="23" ry="51" transform="translate(114.27 60.00) rotate(-5.45)"/><ellipse rx="23" ry="51" transform="translate(117.79 59.67) rotate(-9.09)"/><ellipse rx="23" ry="51" transform="translate(121.30 59.33) rotate(-12.73)"/><ellipse rx="23" ry="51" transform="translate(124.82 59.00) rotate(-16.36)"/><ellipse rx="23" ry="51" transform="translate(128.33 58.67) rotate(-20.00)"/><ellipse rx="23" ry="51" transform="translate(131.85 58.33) rotate(-23.64)"/><ellipse rx="23" ry="51" transform="translate(135.36 58.00) rotate(-27.27)"/><ellipse rx="23" ry="51" transform="translate(138.88 57.67) rotate(-30.91)"/><ellipse rx="23" ry="51" transform="translate(142.39 57.33) rotate(-34.55)"/><ellipse rx="23" ry="51" transform="translate(145.91 57.00) rotate(-38.18)"/><ellipse rx="23" ry="51" transform="translate(149.42 56.67) rotate(-41.82)"/><ellipse rx="23" ry="51" transform="translate(152.94 56.33) rotate(-45.45)"/><ellipse rx="23" ry="51" transform="translate(156.45 56.00) rotate(-49.09)"/><ellipse rx="23" ry="51" transform="translate(159.97 55.67) rotate(-52.73)"/><ellipse rx="23" ry="51" transform="translate(163.48 55.33) rotate(-56.36)"/><ellipse rx="23" ry="51" transform="translate(167.00 55.00) rotate(-60.00)"/></svg><h1>Examples</h1><p class="lead">Eleven small programs tested against <a href="../project/#version">a018adea</a>. Each program checks its own answer.</p>
+<main id="main"><section class="wrap inner"><svg class="engraving-print" aria-hidden="true" viewBox="0 0 220 130" fill="none" stroke="currentColor" stroke-width="1.02"><ellipse rx="23" ry="51" transform="translate(51.00 66.00) rotate(60.00)"/><ellipse rx="23" ry="51" transform="translate(54.52 65.67) rotate(56.36)"/><ellipse rx="23" ry="51" transform="translate(58.03 65.33) rotate(52.73)"/><ellipse rx="23" ry="51" transform="translate(61.55 65.00) rotate(49.09)"/><ellipse rx="23" ry="51" transform="translate(65.06 64.67) rotate(45.45)"/><ellipse rx="23" ry="51" transform="translate(68.58 64.33) rotate(41.82)"/><ellipse rx="23" ry="51" transform="translate(72.09 64.00) rotate(38.18)"/><ellipse rx="23" ry="51" transform="translate(75.61 63.67) rotate(34.55)"/><ellipse rx="23" ry="51" transform="translate(79.12 63.33) rotate(30.91)"/><ellipse rx="23" ry="51" transform="translate(82.64 63.00) rotate(27.27)"/><ellipse rx="23" ry="51" transform="translate(86.15 62.67) rotate(23.64)"/><ellipse rx="23" ry="51" transform="translate(89.67 62.33) rotate(20.00)"/><ellipse rx="23" ry="51" transform="translate(93.18 62.00) rotate(16.36)"/><ellipse rx="23" ry="51" transform="translate(96.70 61.67) rotate(12.73)"/><ellipse rx="23" ry="51" transform="translate(100.21 61.33) rotate(9.09)"/><ellipse rx="23" ry="51" transform="translate(103.73 61.00) rotate(5.45)"/><ellipse rx="23" ry="51" transform="translate(107.24 60.67) rotate(1.82)"/><ellipse rx="23" ry="51" transform="translate(110.76 60.33) rotate(-1.82)"/><ellipse rx="23" ry="51" transform="translate(114.27 60.00) rotate(-5.45)"/><ellipse rx="23" ry="51" transform="translate(117.79 59.67) rotate(-9.09)"/><ellipse rx="23" ry="51" transform="translate(121.30 59.33) rotate(-12.73)"/><ellipse rx="23" ry="51" transform="translate(124.82 59.00) rotate(-16.36)"/><ellipse rx="23" ry="51" transform="translate(128.33 58.67) rotate(-20.00)"/><ellipse rx="23" ry="51" transform="translate(131.85 58.33) rotate(-23.64)"/><ellipse rx="23" ry="51" transform="translate(135.36 58.00) rotate(-27.27)"/><ellipse rx="23" ry="51" transform="translate(138.88 57.67) rotate(-30.91)"/><ellipse rx="23" ry="51" transform="translate(142.39 57.33) rotate(-34.55)"/><ellipse rx="23" ry="51" transform="translate(145.91 57.00) rotate(-38.18)"/><ellipse rx="23" ry="51" transform="translate(149.42 56.67) rotate(-41.82)"/><ellipse rx="23" ry="51" transform="translate(152.94 56.33) rotate(-45.45)"/><ellipse rx="23" ry="51" transform="translate(156.45 56.00) rotate(-49.09)"/><ellipse rx="23" ry="51" transform="translate(159.97 55.67) rotate(-52.73)"/><ellipse rx="23" ry="51" transform="translate(163.48 55.33) rotate(-56.36)"/><ellipse rx="23" ry="51" transform="translate(167.00 55.00) rotate(-60.00)"/></svg><h1>Examples</h1><p class="lead">18 small programs tested against <a href="../project/#version">e7d156fb</a>. Each program checks its own answer.</p>
          <div class="actions"><a class="btn primary" download href="../examples/bismuth-examples.zip"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg> Download examples</a>
          <a class="btn" href="../docs/#project">Set up Rust</a></div>
          <div class="filters"><select id="lang" aria-label="Language"><option value="">All languages</option><option>Rust</option><option>C</option></select></div>
@@ -194,10 +197,162 @@ int main(void) {
     printf(&quot;x = %.8g, y = %.8g\n&quot;, b[0], b[1]);
     return !(fabs(b[0] - 2) &lt; 1e-12 &amp;&amp; fabs(b[1] - 3) &lt; 1e-12);
 }</code></pre></div><p><b>Expected result</b> The program prints x = 2, y = 3 and exits successfully.</p>
-        <div class="inline-links"><a href="../docs/c/">Related guide</a><a href="#solve-c"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg> Permalink</a></div></div></details></div></section></main>
+        <div class="inline-links"><a href="../docs/c/">Related guide</a><a href="#solve-c"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg> Permalink</a></div></div></details><details id="multigrid-rs" class="example" data-lang="Rust"><summary><span class="lang Rust">Rust</span><span><b>Precondition a lattice solve</b><small>Build a two-grid hierarchy and pass one V-cycle to flexible GMRES.</small></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+        <div class="entry-body"><p>Replace <code>src/main.rs</code> in the <a href="../docs/#project">starter project</a> and run <code>cargo run --release</code>.</p><div class="listing"><div class="code-head"><span>multigrid.rs</span><a download href="../examples/files/multigrid.rs" aria-label="Download multigrid.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy multigrid.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::dirac::{mg::TwoGridMg, op::DiracOp, GaugeField, Lattice};
+use bismuth::dirac::solver::{solve_fgmres_precond, true_rel_residual};
+
+fn main() {
+    let gauge = GaugeField::unit(Lattice::new([4; 4]));
+    let op = DiracOp::new(&amp;gauge, 0.5, 1.);
+    let mut b = vec![[[[0.; 2]; 3]; 4]; gauge.lat.vol];
+    b[0][0][0][0] = 1.;
+
+    // Block lengths divide the lattice. Reuse this hierarchy for the same D.
+    let mg = TwoGridMg::setup(&amp;op, [2; 4], 6, 2, 42);
+    let (x, stats) = solve_fgmres_precond(&amp;op, &amp;b, 16, 1e-10, 80, |r, z| {
+        mg.precondition_schur_vcycle(&amp;op, r, z);
+    });
+    let error = true_rel_residual(&amp;op, &amp;x, &amp;b);
+    assert!(stats.converged &amp;&amp; error &lt;= 1e-10);
+    println!(&quot;full relative residual = {error:e}&quot;);
+}</code></pre></div><p><b>Expected result</b> The full relative residual on the unit field is below 1e−10.</p>
+        <div class="inline-links"><a href="../docs/lattice/">Related guide</a><a href="#multigrid-rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg> Permalink</a></div></div></details><details id="lattice-c" class="example" data-lang="C"><summary><span class="lang C">C</span><span><b>Solve the Dirac equation in C</b><small>Use a CPU handle with unit links and one point source on a 4⁴ lattice.</small></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+        <div class="entry-body"><p>From the <a href="../docs/c/#link">C guide</a>, use <code>lattice.c</code> as the source filename.</p><div class="listing"><div class="code-head"><span>lattice.c</span><a download href="../examples/files/lattice.c" aria-label="Download lattice.c" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy lattice.c"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>#include &lt;math.h&gt;
+#include &lt;stdio.h&gt;
+#include &quot;bismuth.h&quot;
+
+int main(void) {
+    enum { L = 4, doubles_per_field = L * L * L * L * 24 };
+    static double b[doubles_per_field], x[doubles_per_field];
+    b[0] = 1.0;  /* spin 0, color 0, real component at the origin */
+
+    BismuthDirac *op = bismuth_dirac_setup(L, L, L, L, 0.5, 1.0, NULL);
+    if (!op) return 1;
+    double residual = INFINITY;
+    int iterations = 0;
+    int status = bismuth_dirac_solve_mrhs(op, 1, b, x, 1e-10, 500,
+                                         &amp;iterations, &amp;residual);
+    bismuth_dirac_destroy(op);
+    if (status || !isfinite(residual) || residual &gt; 1e-10) return 2;
+    printf(&quot;matvecs = %d, relative residual = %.4e\n&quot;, iterations, residual);
+    return 0;
+}</code></pre></div><p><b>Expected result</b> The program exits successfully with a reported relative residual at most 1e−10.</p>
+        <div class="inline-links"><a href="../docs/lattice/">Related guide</a><a href="#lattice-c"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg> Permalink</a></div></div></details><details id="lu_inverse-rs" class="example" data-lang="Rust"><summary><span class="lang Rust">Rust</span><span><b>Invert from LU factors</b><small>Keep both LU factors and row pivots for getri_f64.</small></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+        <div class="entry-body"><p>Replace <code>src/main.rs</code> in the <a href="../docs/#project">starter project</a> and run <code>cargo run --release</code>.</p><div class="listing"><div class="code-head"><span>lu_inverse.rs</span><a download href="../examples/files/lu_inverse.rs" aria-label="Download lu_inverse.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy lu_inverse.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::{getrf_f64, getri_f64};
+
+fn main() {
+    // The rows of A are [1, 2] and [3, 5]. A pivot swap is necessary.
+    let mut a = [1., 3., 2., 5.];
+    let mut pivots = [0; 2];
+    getrf_f64(2, 2, &amp;mut a, 2, &amp;mut pivots).expect(&quot;singular matrix&quot;);
+    // The same buffer now holds L and U. getri consumes those factors.
+    getri_f64(2, &amp;mut a, 2, &amp;pivots).expect(&quot;inversion failed&quot;);
+    let expected = [-5., 3., 2., -1.];
+    for (got, want) in a.iter().zip(expected) {
+        assert!((got - want).abs() &lt; 1e-12);
+    }
+    println!(&quot;inverse by column = {a:?}&quot;);
+}</code></pre></div><p><b>Expected result</b> The inverse in column order is approximately [−5, 3, 2, −1].</p>
+        <div class="inline-links"><a href="../docs/solves/">Related guide</a><a href="#lu_inverse-rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg> Permalink</a></div></div></details><details id="jacobian-rs" class="example" data-lang="Rust"><summary><span class="lang Rust">Rust</span><span><b>Supply a Jacobian for Newton’s method</b><small>Write the two derivative columns and solve for each Newton correction.</small></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+        <div class="entry-body"><p>Replace <code>src/main.rs</code> in the <a href="../docs/#project">starter project</a> and run <code>cargo run --release</code>.</p><div class="listing"><div class="code-head"><span>jacobian.rs</span><a download href="../examples/files/jacobian.rs" aria-label="Download jacobian.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy jacobian.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::solve_f64_ir;
+
+// F(x,y) = (x² + y - 5, 2x - y - 3).
+fn f(x: f64, y: f64) -&gt; [f64; 2] {
+    [x * x + y - 5.0, 2.0 * x - y - 3.0]
+}
+
+fn main() {
+    let (mut x, mut y) = (1.0, 1.0);
+    for _ in 0..8 {
+        let [a, b] = f(x, y);
+        if a.abs().max(b.abs()) &lt; 1e-12 {
+            break;
+        }
+        // Supply the Jacobian by column, first ∂F/∂x and then ∂F/∂y.
+        let j = [2.0 * x, 2.0, 1.0, -1.0];
+        let (step, linear_error, _) =
+            solve_f64_ir(2, 1, &amp;j, &amp;[-a, -b]).expect(&quot;singular Jacobian or failed check&quot;);
+        assert!(linear_error &lt; 1e-12);
+        x += step[0];
+        y += step[1];
+    }
+    let [a, b] = f(x, y);
+    let error = a.abs().max(b.abs());
+    assert!(error &lt; 1e-12 &amp;&amp; (x - 2.).abs() &lt; 1e-12 &amp;&amp; (y - 1.).abs() &lt; 1e-12);
+    println!(&quot;x = {x}, y = {y}, nonlinear error = {error:e}&quot;);
+}</code></pre></div><p><b>Expected result</b> The iteration converges to (2, 1) and the nonlinear residual is below 1e−12.</p>
+        <div class="inline-links"><a href="../docs/solves/">Related guide</a><a href="#jacobian-rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg> Permalink</a></div></div></details><details id="jacobi-rs" class="example" data-lang="Rust"><summary><span class="lang Rust">Rust</span><span><b>Inspect Jacobi iteration</b><small>Solve a triangular test system and read the path selected by solve_f64_auto.</small></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+        <div class="entry-body"><p>Replace <code>src/main.rs</code> in the <a href="../docs/#project">starter project</a> and run <code>cargo run --release</code>.</p><div class="listing"><div class="code-head"><span>jacobi.rs</span><a download href="../examples/files/jacobi.rs" aria-label="Download jacobi.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy jacobi.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::{solve_f64_auto, SolvePath};
+
+fn main() {
+    // The rows are [4, 1] and [0, 2]. Store them by column.
+    let a = [4., 0., 1., 2.];
+    let b = [11., 6.];
+    let (x, error, path) = solve_f64_auto(2, 1, &amp;a, &amp;b).expect(&quot;solve failed&quot;);
+    match path {
+        SolvePath::Jacobi { steps } =&gt; println!(&quot;Jacobi took {steps} steps&quot;),
+        SolvePath::F32Lu =&gt; println!(&quot;Single-precision LU with refinement&quot;),
+        SolvePath::F64Lu =&gt; println!(&quot;Double-precision LU&quot;),
+    }
+    assert!(error &lt; 1e-12 &amp;&amp; (x[0] - 2.).abs() &lt; 1e-12 &amp;&amp; (x[1] - 3.).abs() &lt; 1e-12);
+    println!(&quot;x = {x:?}, error = {error:e}&quot;);
+}</code></pre></div><p><b>Expected result</b> This snapshot takes two Jacobi steps and returns [2, 3].</p>
+        <div class="inline-links"><a href="../docs/solves/">Related guide</a><a href="#jacobi-rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg> Permalink</a></div></div></details><details id="gauge-rs" class="example" data-lang="Rust"><summary><span class="lang Rust">Rust</span><span><b>Set open time boundaries</b><small>Start with a unit field or supply an openQCD Type-2 file.</small></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+        <div class="entry-body"><p>Replace <code>src/main.rs</code> in the <a href="../docs/#project">starter project</a> and run <code>cargo run --release</code>.</p><div class="listing"><div class="code-head"><span>gauge.rs</span><a download href="../examples/files/gauge.rs" aria-label="Download gauge.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy gauge.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::dirac::{op::DiracOp, BoundaryCond, GaugeField, Lattice};
+use std::path::Path;
+
+fn main() -&gt; std::io::Result&lt;()&gt; {
+    // Pass an openQCD Type-2 file with open temporal boundaries, or use unit links.
+    let gauge = match std::env::args_os().nth(1) {
+        Some(file) =&gt; GaugeField::from_openqcd_file(Path::new(&amp;file), true)?,
+        None =&gt; GaugeField::unit(Lattice::new([8, 4, 4, 4])),
+    };
+    let p = gauge.openqcd_plaq(true);
+    println!(&quot;extent = {:?}, openQCD plaquette = {p}&quot;, gauge.lat.dims);
+    let op = DiracOp::new_with_bc(&amp;gauge, 0.5, 1.0, BoundaryCond::Open);
+    println!(&quot;sites = {}&quot;, op.lat.vol);
+    assert!(p.is_finite() &amp;&amp; op.lat.vol == gauge.lat.vol);
+    Ok(())
+}</code></pre></div><p><b>Expected result</b> With no arguments the extent is [8, 4, 4, 4], the plaquette is 2.8125 and the lattice has 512 sites.</p>
+        <div class="inline-links"><a href="../docs/lattice/">Related guide</a><a href="#gauge-rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg> Permalink</a></div></div></details><details id="sources-rs" class="example" data-lang="Rust"><summary><span class="lang Rust">Rust</span><span><b>Solve two lattice sources</b><small>Solve for two colors and check each reconstructed field against the full operator.</small></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+        <div class="entry-body"><p>Replace <code>src/main.rs</code> in the <a href="../docs/#project">starter project</a> and run <code>cargo run --release</code>.</p><div class="listing"><div class="code-head"><span>sources.rs</span><a download href="../examples/files/sources.rs" aria-label="Download sources.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy sources.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::dirac::{op::DiracOp, GaugeField, Lattice};
+use bismuth::dirac::solver::{solve_mrhs_bicgstab, true_rel_residual};
+
+fn main() {
+    let gauge = GaugeField::unit(Lattice::new([4, 4, 4, 4]));
+    let op = DiracOp::new(&amp;gauge, 0.5, 1.);
+    let mut sources = vec![vec![[[[0.; 2]; 3]; 4]; gauge.lat.vol]; 2];
+    // Two colors at the same space-time point, spin zero.
+    for (color, source) in sources.iter_mut().enumerate() {
+        source[0][0][color][0] = 1.;
+    }
+    let (solutions, stats) = solve_mrhs_bicgstab(&amp;op, &amp;sources, 1e-10, 500);
+    assert!(stats.converged &amp;&amp; stats.max_true_rel_res &lt;= 1e-10);
+    assert_eq!(solutions.len(), sources.len());
+    for (i, (x, b)) in solutions.iter().zip(&amp;sources).enumerate() {
+        let residual = true_rel_residual(&amp;op, x, b);
+        assert!(residual &lt;= 1e-10);
+        println!(&quot;source {i}, relative residual = {residual:e}&quot;);
+    }
+}</code></pre></div><p><b>Expected result</b> Both relative residuals are at most 1e−10.</p>
+        <div class="inline-links"><a href="../docs/lattice/">Related guide</a><a href="#sources-rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg> Permalink</a></div></div></details></div></section></main>
 <footer><div class="wrap"><div><a class="brand" aria-label="Bismuth home" href="../"><img src="../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a><p>Dense linear algebra for Rust.</p></div>
 <nav aria-label="Footer"><a href="../docs/">Get started</a><a href="../project/#contributing">Contributing</a><a href="../project/#source">Source access</a>
-<a href="../project/#version">Version a018adea</a></nav></div></footer>
+<a href="../project/#version">Version e7d156fb</a></nav></div></footer>
 <dialog id="finder" aria-label="Search documentation"><div class="search-bar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg>
 <input id="query" type="search" autocomplete="off" aria-label="Search all guides, examples and APIs" placeholder="Search guides, examples and APIs">
 <button data-close aria-label="Close search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div>

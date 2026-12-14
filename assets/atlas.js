@@ -583,6 +583,10 @@
     window.cinema.showFilm();
   };
   document.addEventListener('open-plot', () => showStep(1));
+  document.addEventListener('themechange', () => {
+    invalidate();
+    if (sheet.open) crossSection();
+  });
   function linkedTour() {
     if (!step && location.hash === '#interpolation') showStep(1)
   }

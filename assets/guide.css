@@ -1,0 +1,72 @@
+/* A short list of starting calls. Each line opens a calculation with its arguments and examples. */
+.quick-index {margin:30px 0 42px}
+.quick-index h2#functions {margin:0 0 18px;font-size:clamp(23px,2.1vw,30px)}
+.quick-index>div {border-top:1px solid var(--stroke)}
+.quick-index>div a {
+  display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr) 22px;
+  align-items:center;gap:12px;padding:13px 4px;line-height:1.45;
+  border-bottom:1px solid var(--stroke);color:var(--ink);
+  text-decoration:none;font-size:16px;font-weight:520;letter-spacing:-.02em
+}
+.quick-index>div a:hover {color:var(--blue);background:var(--wash,#eef1fe)}
+.quick-index a code {font:14px var(--mono);letter-spacing:-.05em;overflow-wrap:anywhere;color:var(--blue)}
+.quick-index .ic {width:17px;color:var(--blue)}
+.quick-index a:hover .ic {translate:2px}
+.explore-api {display:inline-flex;align-items:center;text-decoration:none;gap:8px;font-size:15px;margin:17px 26px 0 0;font-weight:580}
+.op-search {margin:28px 0 10px;display:flex;align-items:center;gap:12px}
+.op-search label {
+  border-radius:8px;display:flex;align-items:center;gap:10px;flex:1;
+  background:var(--panel,white);color:var(--dim);border:1px solid var(--stroke);padding:0 16px;min-width:0
+}
+.op-search input {width:100%;min-width:0;line-height:1.5;padding:13px 0;color:var(--ink)}
+.op-search input::placeholder {color:var(--dim)}
+.op-search input:focus-visible {outline:none}
+.op-search label:focus-within {outline:2px solid var(--blue);outline-offset:1px}
+.op-search output {white-space:nowrap;color:var(--dim);font:13px var(--mono)}
+#clear-ops {color:var(--blue);text-decoration:underline}
+.family h2 {margin-top:42px}
+.family {scroll-margin-top:15px}
+.op {padding:23px 0 21px;border-top:1px solid var(--stroke);scroll-margin-top:40px}
+.op:target {box-shadow:inset 3px 0 var(--blue);background:var(--wash,#eef2ff);padding-inline:19px;margin-inline:-19px}
+.op-heading {display:flex;gap:8px 18px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.op-heading h3 {margin:0;font:590 19px/1.35 var(--grotesk);letter-spacing:-.032em}
+.op-heading a {color:var(--ink);text-decoration:none}
+.op-heading>a {display:inline-flex;align-items:center;gap:7px;line-height:1.4;font-weight:550;font-size:14px;color:var(--blue)}
+.op-heading>a .ic {width:17px;height:17px}
+.op p {font-size:16px;line-height:1.6;margin:11px 0 0}
+.sequence, .variants div,.api-tasks {display:flex;flex-flow:row wrap;align-items:center;gap:5px 9px;margin:11px 0 4px}
+.sequence a,.variants a {text-decoration:none;min-width:0;max-width:100%}
+.sequence code,.variants code {font:14px/1.65 var(--mono);letter-spacing:-.045em;overflow-wrap:anywhere}
+.sequence a:hover,.variants a:hover,.op-heading a:hover {text-decoration:underline;text-underline-offset:4px}
+.then {color:var(--dim)}
+.variants {margin:11px 0 0}
+.variants summary {color:var(--dim);display:flex;gap:7px;align-items:center;font-size:14px;list-style:none;width:fit-content}
+.variants summary:hover {color:var(--blue)}
+.variants .ic {width:15px;height:15px}
+.variants[open] .ic {transform:rotate(180deg)}
+.variants div {column-gap:17px}
+.api-tasks {margin-block:14px 18px;gap:12px 23px}
+.api-tasks a,#jacobian-hint a {color:var(--blue);text-underline-offset:3px;text-decoration:underline;font-size:15px}
+#jacobian-hint {margin-bottom:20px}
+.lang.CUDA {color:#465815;background:#edf5d7;border-color:#cddbab}
+.api-entry .code-head>span {overflow-wrap:anywhere;min-width:0;white-space:normal}
+.api-entry .code-head {height:auto;min-height:44px}
+.api-entry .code-head button {flex:none}
+@media(max-width:739px) {
+  .quick-index>div a {grid-template-columns:minmax(0,1fr) 21px;gap:2px 6px;padding:10px 0}
+  .quick-index>div a .ic {grid-column:2;grid-row:1/3}
+  .quick-index a code {font-size:13px}
+  .quick-index h2#functions {font-size:23px}
+  .explore-api {margin:15px 14px 0 0;font-size:14px}
+  .op:target {margin-inline:-10px;padding-inline:10px}
+  .op-search label {padding-inline:10px}
+  .op-search input {font-size:16px}
+  .op-search {gap:8px;flex-wrap:wrap}
+  .op-heading h3 {width:100%}
+  .op-search output {font-size:12px}
+  .sequence code,.variants code {font-size:13px}
+}
+@media(max-width:410px) {
+ .op-search label {flex-basis:100%}
+}
+@media(scripting:none){.op-search{display:none}}

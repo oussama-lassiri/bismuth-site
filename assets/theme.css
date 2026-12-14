@@ -1,0 +1,155 @@
+/* Shared theme control. The system preference applies until the visitor chooses. */
+#theme {
+  flex:none; width:40px;height:40px;border-radius:50%;
+  color:var(--ink);outline-offset:1px;
+}
+#theme:hover {background:#233eec10}
+#theme svg {height:21px;width:21px;stroke-width:1.65}
+#theme svg+svg, [data-theme=dark] #theme svg:first-child {display:none}
+[data-theme=dark] #theme svg+svg {display:block}
+@media (min-width:921px) {
+  #theme {margin-inline:-6px 0}
+  .top {gap:clamp(10px,1.5vw,25px)}
+}
+@media (min-width:921px) and (max-width:1290px) {
+  body:not(.home) #search span,body:not(.home) #search kbd {display:none}
+  body:not(.home) #search {width:40px;height:40px;border-radius:50%;padding:0;flex:none}
+}
+@media (min-width:921px) and (max-width:1050px) {
+  .top nav {gap:1.5vw;margin-left:3px}
+  .top nav a {font-size:13px}
+  .home #search {width:40px;height:40px;padding:0}
+  .home #search span,.home #search kbd {display:none}
+}
+@media(max-width:920px) {
+  #theme {margin-inline:-6px -4px}
+  #menu {margin-inline:0;padding-inline:0}
+}
+@media(max-width:400px) {
+ .top {gap:9px}
+ #theme {margin-inline:0}
+ .top .brand {font-size:22px;gap:7px}
+}
+@media(scripting:none){#theme{display:none}}
+
+/* The renderer uses the same camera and grid with a separately lit sky at night. */
+#poster {position:absolute;inset:0;background:url(fold.webp) center / 100% 100% no-repeat}
+[data-theme=dark] #poster {background-image:url(fold-night.webp)}
+@media(max-width:739px) and (min-height:570px),(max-aspect-ratio:1/1) {
+  #poster {background-image:url(fold-tall.webp)}
+  [data-theme=dark] #poster {background-image:url(fold-night-tall.webp)}
+}
+
+html[data-theme=dark] {
+  --bg:#0b1019;--stock:var(--bg);--surface:#141d2c;--raised:#1c293f;--panel:#111a29;
+  --text:#edf3ff;--ink:#edf3ff;--copy:#cad5e9;--dim:#afbdd5;--faint:#a1b0cc;
+  --stroke:#2a384f;--line:#3a4b67;--wash:#19294a;--blue:#94b1ff;
+  --mint:#68e0bc;--brass:#7edac7;--violet:#ffc092;
+  color-scheme:dark;background:var(--stock)
+}
+[data-theme=dark] ::selection {background:#405ec3;color:#fff}
+[data-theme=dark] body:not(.home) header, [data-theme=dark] .home:not(.has-film) header,
+[data-theme=dark] .has-film header.raised {
+  background:#0b1019f5;border-bottom-color:var(--stroke)
+}
+[data-theme=dark] .brand img {filter:brightness(2) saturate(.65)}
+[data-theme=dark] #theme:hover {background:#b4ccff1c}
+[data-theme=dark] #search, [data-theme=dark] kbd {
+  background:#101a2b9e;color:var(--copy);border-color:var(--line);box-shadow:none
+}
+[data-theme=dark] #search kbd {color:var(--dim);background:transparent;border-color:var(--line)}
+[data-theme=dark] #search:hover,[data-theme=dark] .btn:hover:not(.primary),
+[data-theme=dark] select:hover {background:var(--raised);border-color:#5a719a}
+[data-theme=dark] .top nav.open {box-shadow:0 20px 34px #0308166e;border-color:var(--line)}
+[data-theme=dark] :is(.start-now,.get-started,.btn.primary) {
+  background:#e4edff;color:#0c1628;border-color:transparent
+}
+[data-theme=dark] :is(.start-now,.get-started,.btn.primary):hover {background:#aac5ff;color:#030d23}
+[data-theme=dark] :is(article h1,article h2,article h3,.guide-nav h3,.outline h3,.inner>h1,.guide-menu,dialog,#finder,#matches a, .sheet-bar) {color:var(--ink)}
+[data-theme=dark] :is(p,.lead,.subline,.guide article,.project-info,.entry-body p,.keys,.search-bar .ic,
+ #matches small,.guide-nav a,.guide-menu a,.outline a,.manual-list a,.preface p,#formula,.matrix small,#matrices>span) {color:var(--copy)}
+[data-theme=dark] :is(.aside-meta,#matches p,.entries summary small,.manual-list a small,.manual-list a span,footer p,.ex-result,.studio-note,.variants summary) {color:var(--dim)}
+[data-theme=dark] :is(article a,.lead a,.subline a,.table-wrap a,.entry-body p a,.inline-links a,.section-title a,#none button,
+ .step-nav a,.sheet-inside p a,.text-link,.outline a.active,.guide-menu a:hover,.guide-nav a:hover,.outline a:hover) {
+  color:var(--blue);text-decoration-color:#627cbb
+}
+[data-theme=dark] :is(.quick-index>div a,.op-heading h3 a,.timings a) {color:var(--ink)}
+[data-theme=dark] :is(.quick-index>div a:hover,article a:hover,.inline-links a:hover,.text-link:hover,.variants summary:hover,
+ .entry-body a:hover,.section-title a:hover,.lead a:hover,.manual-list a:hover,.sheet-inside a:hover) {
+  color:#d5e4ff;text-decoration-color:currentColor
+}
+[data-theme=dark] .guide-nav a[aria-current],[data-theme=dark] .guide-menu a[aria-current],
+[data-theme=dark] #matches a:is(.current,:hover), [data-theme=dark] .timings .chosen {
+  background:var(--wash); color:#b6ceff
+}
+[data-theme=dark] .text-link {border-color:var(--line)}
+[data-theme=dark] .note {background:#12203a;color:var(--copy);border-color:#698bf6}
+[data-theme=dark] :is(p,li,td,dd,.note) code {
+  color:#cadcff;background:#16243b;border-color:#324463
+}
+[data-theme=dark] :is(.btn:not(.primary),select,.filters label,.bench-tools select,.memory,.entries details[open],.bench-chart) {
+  background:var(--panel);color:var(--copy);border-color:var(--line)
+}
+[data-theme=dark] :is(.entries summary:hover,.sheet-bar button:hover,.fig-controls button:hover,#animate-plot:hover,#step-back:hover:not(:disabled),
+ #paint button:hover:not(:disabled),#paint button[aria-pressed=true],#math-sheet .sheet-bar button:hover) {background:var(--raised)}
+[data-theme=dark] .entries summary code {color:#d8e6ff}
+[data-theme=dark] .lang {background:#21315a;border-color:#384f87;color:#b1c9ff}
+[data-theme=dark] .lang.C {background:#11312e;border-color:#215047;color:#8ce8cd}
+[data-theme=dark] .lang.CUDA {background:#243221;border-color:#455a32;color:#c1e49b}
+[data-theme=dark] :is(.listing,.guide .listing,.entry-body .listing,.project-info .listing,.programs .listing,.example-editor) {
+  background:#080d16;border-color:var(--stroke);color:#e1e9fa
+}
+[data-theme=dark] :is(.code-head,.example-editor .demo-head,.sheet-bar,thead th) {
+  background:#152033;border-color:var(--stroke);color:#dee7fa
+}
+[data-theme=dark] :is(.code-head button:hover,.code-head a:hover,.demo-head button:hover) {background:#354969;color:#fff}
+[data-theme=dark] .memory span {background:#193465;color:#d7e6ff}
+[data-theme=dark] .memory div:first-child span:nth-child(n+5),
+[data-theme=dark] .memory div+div span:nth-child(odd) {background:#4b3024;color:#ffcfac}
+[data-theme=dark] :is(.timings td,.timings code) {color:var(--copy)}
+[data-theme=dark] .bar {--ink:#88aaff}
+[data-theme=dark] .bar.mkl {--ink:#ff8b67}
+[data-theme=dark] .bar.openblas {--ink:#7dd8cf}
+[data-theme=dark] .bar>div {background:#233149}
+[data-theme=dark] dialog {background:var(--panel);border-color:var(--line)}
+[data-theme=dark] dialog::backdrop {background:#010610b8}
+
+/* Night projection, studio, and interactive surface */
+[data-theme=dark] .cinematic .field {background:#080d18}
+[data-theme=dark] #cinema {background:radial-gradient(ellipse at 74% 44%,color-mix(in srgb,var(--pigment) 22%,#142035),#0b1322 55%,#090f19)}
+[data-theme=dark] #sculpture:before {background:radial-gradient(ellipse, color-mix(in srgb,var(--pigment) 44%,transparent), transparent 68%);filter:blur(8px)}
+[data-theme=dark] #scenes {background:#101a2bf5;border-color:#384964;box-shadow:0 16px 70px #0005}
+[data-theme=dark] #bank button {background:#19263c;color:#c3d4f1}
+[data-theme=dark] #bank button:hover,[data-theme=dark] #bank button[aria-pressed=true] {background:#233c64;color:#c8dbff}
+[data-theme=dark] #bank canvas {filter:brightness(4) saturate(.43)}
+[data-theme=dark] .studio-tabs {border-color:var(--line)}
+[data-theme=dark] #theatre #tempo {--rail:var(--line)}
+[data-theme=dark] #studio-open,[data-theme=dark] .solo #leave-focus {background:#182642;border:1px solid #6884ad;color:var(--ink)}
+[data-theme=dark] #film-controls #studio-open:hover {background:#2a426b}
+[data-theme=dark] .fig-controls button,[data-theme=dark] #animate-plot,[data-theme=dark] #step-back {border-color:var(--line)}
+[data-theme=dark] #surface {filter:brightness(1.75) saturate(.75)}
+[data-theme=dark] #section-plot {background:#e5edff}
+[data-theme=dark] .probe {color:var(--copy)}
+
+/* Keep the green phosphor display and put the instrument in a graphite case. */
+[data-theme=dark] .playground .lab {background:#101927}
+[data-theme=dark] .playground .instrument,[data-theme=dark] .playground .demo .demo-head {background:var(--panel);border-color:var(--line);color:var(--copy)}
+[data-theme=dark] .playground .entries-m>* {color:var(--ink);background:#121d30;border-color:#405474}
+[data-theme=dark] .playground .entries-m .pick,[data-theme=dark] .playground .entries-m button[aria-pressed=true] {
+  background:color-mix(in srgb,var(--tone) 23%,#142035);color:#fff;border-color:var(--tone)
+}
+[data-theme=dark] .playground .machine {background:#253141;box-shadow:inset 0 1px 0 #536278,0 30px 48px -31px #02060e;border-color:#455871;color:#f0f3ff}
+[data-theme=dark] .machine :is(.capline,.capline small,.how,.encoder output,.engrave-title,.engraving button) {color:#d3ddef}
+[data-theme=dark] .machine .patch {border-color:#48627d}
+[data-theme=dark] #frame-url {background:var(--surface);color:var(--ink)}
+[data-theme=dark] #one-point {background:var(--wash);color:var(--ink)}
+
+
+html[data-theme=dark] .guide .quick-index>div a,
+html[data-theme=dark] .guide .op-heading h3 a {color:var(--ink)}
+html[data-theme=dark] .guide .quick-index>div a:hover,
+html[data-theme=dark] .guide .op-heading h3 a:hover {color:var(--blue)}
+@media(max-width:550px) {
+  .top .get-started {display:none}
+  .top #menu {margin-right:0}
+}

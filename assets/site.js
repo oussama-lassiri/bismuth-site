@@ -40,21 +40,91 @@ function selectMatch(i, scroll = true) {
   input.setAttribute('aria-activedescendant', links[result].id);
 }
 
+// Accept everyday operation names as well as native spellings.
+function terms(value) {
+  return value.toLowerCase().replace(/bismuth::/g, '').replace(/[_:/–−-]+/g, ' ')
+    .replace(/\binvers(?:e|ion|ian)\b|\binvert(?:ing)?\b/g, 'inverse')
+    .replace(/\bjacobians\b/g, 'jacobian').replace(/\bmatrices\b/g,'matrix')
+    .replace(/\bfactoris/g,'factoriz').replace(/\s+/g,' ').trim();
+}
+
+function hasTerm(text, word) {
+  if (['lu', 'jacobi', 'mg', 'c', 'ir'].includes(word)) {
+    return text.split(/[^a-z0-9]+/).includes(word);
+  }
+  return text.includes(word);
+}
+
+function findOperations(input) {
+  const rows = all('.op');
+  const sections = all('.family');
+  const keys = rows.map(r => terms(r.dataset.terms));
+  const output = one('#op-total');
+  function filter() {
+    const words = terms(input.value).split(' ');
+    let count = 0;
+    rows.forEach((row,i) => {
+      row.hidden = !words.every(word => hasTerm(keys[i],word));
+      if (!row.hidden) count++;
+      const more = one('.variants',row);
+      if (more && input.value) {
+        const related = terms(one('div',more).textContent);
+        const main = terms(one('.sequence',row).textContent);
+        more.open = !words.every(w=>hasTerm(main,w)) && words.every(w=>hasTerm(related,w));
+        more.dataset.filtered = '1';
+      } else if (more?.dataset.filtered) {
+        more.open = false;
+        delete more.dataset.filtered;
+      }
+    });
+    sections.forEach(section => {
+      section.hidden = !one('.op:not([hidden])', section);
+      const id = one('h2',section).id;
+      const link = one('.outline a[href="#' + id + '"]');
+      if(link) link.hidden = section.hidden;
+    });
+    one('#no-ops').hidden = count > 0;
+    output.textContent = count + (count === 1 ? ' task' : ' tasks');
+  }
+  input.addEventListener('input', filter);
+  one('#clear-ops').onclick = () => {
+    input.value = '';
+    filter();
+    input.focus();
+  };
+  window.addEventListener('hashchange', () => {
+    if (location.hash) {
+      const row = document.getElementById(location.hash.slice(1));
+      if (row?.hidden) {
+        input.value = '';
+        filter();
+        row.scrollIntoView();
+      }
+    }
+  });
+  input.addEventListener('keydown', e => {
+    if(e.key === 'Enter') one('.op:not([hidden]) h3 a')?.click();
+  });
+  filter();
+}
+
 function showMatches() {
   const q = input.value.trim().toLowerCase();
   const matches = one('#matches');
-  const words = q.split(/\s+/);
+  const words = terms(q).split(' ');
   const items = window.DOCS.map(([name, kind, url, desc]) => {
     const title = name.toLowerCase(),
       text = [title, kind, desc, url].join(' ').toLowerCase();
-    const score = title === q ? 100 : title.startsWith(q) ? 50 : title.includes(q) ? 30 : 10;
+    const match = title.startsWith(q) ? 30 : hasTerm(title,q) ? 18 : 0;
+    const score = title === q ? 100 : (kind === 'Calculation' && q.length > 1 ? 50 : 10) + match;
+    const normalized = terms(text);
     return {
       name,
       kind,
       url,
-      score: words.every(w => text.includes(w)) ? score : 0
+      score: words.every(w => hasTerm(normalized,w)) ? score : 0
     };
-  }).filter(r => q ? r.score > 0 : ['docs/', 'examples/', 'reference/', 'benchmarks/', 'lab/', '#interpolation', 'docs/c/', 'docs/lattice/'].includes(r.url));
+  }).filter(r => q ? r.score > 0 : ['docs/', 'docs/operations/', 'examples/', 'reference/', 'benchmarks/', 'lab/', '#interpolation', 'docs/c/', 'docs/lattice/'].includes(r.url));
   items.sort((a, b) => b.score - a.score);
   matches.innerHTML = items.slice(0, 40).map(({
       name,
@@ -140,15 +210,20 @@ function catalog() {
     filter = one('#filter');
   const entries = all('.entries details');
   const initial = new URLSearchParams(location.search);
-  if (['Rust', 'C'].includes(initial.get('lang'))) lang.value = initial.get('lang');
+  if (Array.from(lang.options).some(option => option.value === initial.get('lang'))) lang.value = initial.get('lang');
 
+  const labels = new Map(entries.map(entry => [entry, terms([
+    entry.dataset.name,entry.dataset.group,entry.dataset.terms,one('summary',entry).textContent
+  ].join(' '))]));
   function apply() {
-    const tokens = (filter?.value || '').trim().toLowerCase().split(/\s+/);
+    const tokens = terms(filter?.value || '').split(' ');
+    const hint = one('#jacobian-hint');
+    if (hint) hint.hidden = !tokens.includes('jacobian');
     let count = 0;
     for (const entry of entries) {
-      const label = (entry.dataset.name + ' ' + one('summary', entry).textContent).toLowerCase();
+      const label = labels.get(entry);
       entry.hidden = !!((group?.value && entry.dataset.group !== group.value) ||
-        (lang.value && entry.dataset.lang !== lang.value) || !tokens.every(word => label.includes(word)));
+        (lang.value && entry.dataset.lang !== lang.value) || !tokens.every(word => hasTerm(label,word)));
       if (!entry.hidden) count++;
     }
     if (one('#found')) one('#found').textContent = count + ' ' + (count === 1 ? 'entry' : 'entries');
@@ -345,6 +420,7 @@ function benchmarks() {
   });
   fromHash();
 }
+if (one('#op-query')) findOperations(one('#op-query'));
 if (one('#matrices')) matrixDemo();
 if (one('#lang')) catalog();
 if (one('#operation')) window.addEventListener('DOMContentLoaded', benchmarks);
@@ -352,7 +428,7 @@ if (one('.outline')) {
   const anchors = all('.outline a');
 
   function sync() {
-    const active = anchors.filter(a => one(a.hash)?.getBoundingClientRect().top <= 135).pop() || anchors[0];
+    const active = anchors.filter(a => !a.hidden && one(a.hash)?.getBoundingClientRect().top <= 135).pop() || anchors[0];
     anchors.forEach(a => a.classList.toggle('active', a === active));
   }
   window.addEventListener('scroll', sync, {
