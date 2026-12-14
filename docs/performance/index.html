@@ -10,8 +10,9 @@
 <link rel="preload" href="../../assets/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/machine.css"><link rel="stylesheet" href="../../assets/atlas.css">
-<script defer src="../../assets/index.js"></script><script defer src="../../assets/site.js?v=2"></script>
+<script defer src="../../assets/index.js?v=2"></script><script defer src="../../assets/site.js?v=3"></script>
 <link rel="stylesheet" href="../../assets/guide.css"><link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../assets/notation.css">
 </head>
 <body class="docs"><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top"><div class="identity"><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a></div><nav id="nav" aria-label="Main"><a href="../../docs/" aria-current="page">Docs</a><a href="../../reference/" >API reference</a><a href="../../examples/" >Examples</a><a href="../../lab/" >Matrix Lab</a><a href="../../benchmarks/" >Benchmarks</a><a href="../../project/" >Project</a></nav>
@@ -31,9 +32,9 @@
         <pre tabindex="0"><code>taskset -pc $$</code></pre></div>
 <p>For example, if CPU 2 is allowed, run a built client as <code>taskset -c 2 ./target/release/bismuth-demo</code>. That tiny client checks the setup. Use representative problem sizes for timing. An OpenBLAS thread setting controls the comparison library. Set its thread budget separately.</p>
 <h2 id="accuracy">Choose a numerical check</h2>
-<ul><li><b>Multiplication.</b> Use an independent implementation or a small matrix with a known answer. Include nontrivial α and β and padded inputs.</li>
-<li><b>Solves.</b> Keep the original A and B. Recompute AX − B and normalize for their scale. Verify every right-hand side.</li>
-<li><b>Inversion.</b> Check I − AX in double precision. An exact identity for a tiny input does not establish accuracy on harder matrices.</li>
+<ul><li><b>Multiplication.</b> Use an independent implementation or a small matrix with a known answer. Include nontrivial <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math> and padded inputs.</li>
+<li><b>Solves.</b> Keep the original <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math> and <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math>.</span> Recompute <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x02212;</mo><mi>A</mi><mi>X</mi></mrow></math> and normalize for their scale. Verify every right-hand side.</li>
+<li><b>Inversion.</b> Check <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo>&#x02212;</mo><mi>A</mi><mi>X</mi></mrow></math> in double precision. An exact identity for a tiny input does not establish accuracy on harder matrices.</li>
 <li><b>Dirac solves.</b> Apply the full operator after reconstruction and record the worst relative residual.</li></ul>
 <p>Reduction order may vary with the shape or thread budget. Compare within a justified tolerance. Exclude failures from speed rankings even if their elapsed times are short.</p>
 <h2 id="measure">Measure the work your application does</h2>

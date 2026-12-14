@@ -10,8 +10,9 @@
 <link rel="preload" href="../assets/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/machine.css"><link rel="stylesheet" href="../assets/atlas.css">
-<script defer src="../assets/index.js"></script><script defer src="../assets/site.js?v=2"></script><script defer src="../assets/scope.js"></script>
+<script defer src="../assets/index.js?v=2"></script><script defer src="../assets/site.js?v=3"></script><script defer src="../assets/scope.js?v=2"></script>
 <link rel="stylesheet" href="../assets/guide.css"><link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/notation.css">
 </head>
 <body class="playground"><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top"><div class="identity"><a class="brand" aria-label="Bismuth home" href="../"><img src="../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a></div><nav id="nav" aria-label="Main"><a href="../docs/" >Docs</a><a href="../reference/" >API reference</a><a href="../examples/" >Examples</a><a href="../lab/" aria-current="page">Matrix Lab</a><a href="../benchmarks/" >Benchmarks</a><a href="../project/" >Project</a></nav>
@@ -52,7 +53,7 @@
         <button class="key" data-model="3" aria-pressed="false"><canvas aria-hidden="true"></canvas>Crystal</button>
       </div>
     </div>
-    <div class="readout"><label class="capline" for="matrix-lcd">Rotation matrix <small>3 × 3</small></label>
+    <div class="readout"><label class="capline" for="matrix-lcd">Rotation matrix <small><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>&#x000D7;</mi><mn>3</mn></mrow></math></small></label>
       <div class="lens"><output id="matrix-lcd" aria-live="off"></output></div>
     </div>
     <div id="dial-bank" aria-label="Rotation angles"></div>
@@ -76,9 +77,9 @@
 <dialog id="instruction-sheet" aria-labelledby="info-title">
   <div class="sheet-bar"><strong id="info-title">How Matrix Lab works</strong><button aria-label="Close" data-shut><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <div class="sheet-inside">
-    <p>Every point on the screen starts as a column of three numbers. Turn the knobs or drag the display to change the 3 × 3 rotation matrix. The same nine numbers move the entire model.</p>
+    <p>Every point on the screen starts as a column of three numbers. Turn the knobs or drag the display to change the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>&#x000D7;</mi><mn>3</mn></mrow></math> rotation matrix. For each point <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>,</span> the rotated position is <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>p</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>R</mi><mi>p</mi></mrow></math>.</span></p>
     <div id="one-point"></div>
-    <p>Each output coordinate is a row of the matrix multiplied by one column of the model. The rotations are applied around X, then Y, then Z. The display projects the rotated points onto the screen.</p>
+    <p>Each output coordinate is a row of the matrix multiplied by one column of the model. The rotations are applied around the <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math>,</span> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math> axes in that order. The display projects the rotated points onto the screen.</p>
     <p><b>Pause</b> holds a frame. <b>Capture</b> saves an image. <b>View Rust code</b> generates the same geometry and matrix for Bismuth. The display itself runs in JavaScript.</p>
     <p>Use arrow keys on the display or a dial for one-degree steps. Hold Shift for ten degrees. Press the space bar on the display to pause or resume.</p>
     <a class="text-link" href="#lab" data-shut>Try a single dot product <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
@@ -91,14 +92,14 @@
       <div class="demo">
         <div class="demo-head"><span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Interactive example</span><button id="reset"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 11a9 9 0 1 1 2.4 7"/></svg> Reset</button></div>
         <div id="matrices">
-          <div class="matrix first"><b>A</b><div class="entries-m"></div><small>2 × 3</small></div>
+          <div class="matrix first"><b><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></b><div class="entries-m"></div><small><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x000D7;</mi><mn>3</mn></mrow></math></small></div>
           <span>×</span>
-          <div class="matrix second"><b>B</b><div class="entries-m"></div><small>3 × 2</small></div>
+          <div class="matrix second"><b><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></b><div class="entries-m"></div><small><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>&#x000D7;</mi><mn>2</mn></mrow></math></small></div>
           <span>=</span>
-          <div class="matrix result"><b>C</b><div class="entries-m"></div><small>2 × 2</small></div>
+          <div class="matrix result"><b><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></b><div class="entries-m"></div><small><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x000D7;</mi><mn>2</mn></mrow></math></small></div>
         </div>
         <div id="formula" aria-live="polite"></div>
-        <p>Edit A or B. Select an entry in C to see its dot product.</p>
+        <p>Edit <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math> or <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math>.</span> Select an entry in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> to see its dot product.</p>
         <noscript>Enable JavaScript to edit the matrices. The full program is available below.</noscript>
       </div>
       <div class="example-editor">

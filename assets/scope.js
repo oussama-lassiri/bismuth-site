@@ -522,8 +522,12 @@
     const v = geometry.slice(0, 3),
       out = new Float64Array(3);
     transform(v, out, matrix);
-    const tuple = a => Array.from(a, x => x.toFixed(3)).join(', ');
-    one('#one-point').innerHTML = '<small>First vertex</small><code>[' + tuple(v) + ']</code><small>After rotation</small><code>[' + tuple(out) + ']</code>';
+    const column = values => {
+      const rows = Array.from(values, x =>
+        `<mtr><mtd>${x < 0 ? '<mo>−</mo>' : ''}<mn>${Math.abs(x).toFixed(3)}</mn></mtd></mtr>`);
+      return `<math><mo>[</mo><mtable>${rows.join('')}</mtable><mo>]</mo></math>`;
+    };
+    one('#one-point').innerHTML = `<small>First vertex</small>${column(v)}<small>After rotation</small>${column(out)}`;
     one('#instruction-sheet').showModal();
   };
   one('#save-rust').onclick = () => downloadFile(new Blob([one('#program').textContent], {

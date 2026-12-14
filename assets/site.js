@@ -293,9 +293,17 @@ function matrixDemo() {
       editor.textContent = '// Complete the matrices to generate the example.';
       return;
     }
-    const num = x => x < 0 ? '(−' + Math.abs(x) + ')' : String(x);
-    formula.innerHTML = [0, 1, 2].map(k => `<span><b>${num(a[row*3+k])}</b> × <i>${num(b[2*k+col])}</i></span>`).join(' + ') +
-      ' = <strong>' + outputs[chosen].textContent + '</strong>';
+    // Keep each product intact, and let narrow screens wrap between terms.
+    const factor = (value, side) => {
+      const term = value < 0 ? `<mo>(</mo><mo>−</mo><mn>${-value}</mn><mo>)</mo>` : `<mn>${value}</mn>`;
+      return `<mrow class="factor-${side}">${term}</mrow>`;
+    };
+    const position = `<msub><mi>c</mi><mn>${row + 1}${col + 1}</mn></msub><mo>=</mo>`;
+    const product = [0, 1, 2].map(k =>
+      `<math>${k ? '<mo form="infix" lspace="0.1em" rspace="0.22em">+</mo>' : position}${factor(a[3*row+k],'a')}<mo>×</mo>${factor(b[2*k+col],'b')}</math>`);
+    const value = Number(outputs[chosen].textContent);
+    formula.innerHTML = product.join('') +
+      `<math><mo>=</mo><mrow class="answer">${value < 0 ? '<mo>−</mo>' : ''}<mn>${Math.abs(value)}</mn></mrow></math>`;
     const ar = arr => arr.map(x => x + '.').join(', ');
     const rust = `use bismuth::{gemm_f64, Layout::RowMajor, Transpose::NoTrans};
 
@@ -346,7 +354,13 @@ function benchmarks() {
     gflops: 'GFLOP/s',
     error: ''
   };
-  const fmt = (n, key) => key === 'error' ? (n === 0 ? '0' : n.toExponential(2)) : n.toFixed(key === 'peak' ? 1 : key === 'gflops' ? 2 : 3);
+  function fmt(n, key) {
+    if (key !== 'error') return n.toFixed(key === 'peak' ? 1 : key === 'gflops' ? 2 : 3);
+    if (!n) return '0';
+    const [mantissa, exponent] = n.toExponential(2).split('e').map(Number);
+    const power = `${exponent < 0 ? '<mo>−</mo>' : ''}<mn>${Math.abs(exponent)}</mn>`;
+    return `<math><mn>${mantissa.toFixed(2)}</mn><mo>×</mo><msup><mn>10</mn><mrow>${power}</mrow></msup></math>`;
+  }
 
   function draw() {
     const op = operation.value,

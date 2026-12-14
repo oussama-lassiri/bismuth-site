@@ -1,0 +1,70 @@
+/* Native, selectable math, with one consistent set of glyphs and stretch metrics. */
+@font-face {
+  font-family: "STIX Two Math";
+  src: url("stix-two-math.woff2") format("woff2");
+  font-display: swap;
+}
+math {
+  font-family:"STIX Two Math", "Cambria Math", "DejaVu Math TeX Gyre", math;
+  font-size:1.16em;
+  font-weight:normal;
+  font-style:normal;
+  letter-spacing:normal;
+  word-spacing:normal;
+  line-height:normal;
+  text-transform:none;
+  font-variant-numeric:normal;
+}
+math[display=inline],.math-phrase {white-space:nowrap}
+.math-pair {display:flex;flex-flow:row wrap;justify-content:center;align-items:center;gap:12px 38px;margin-block:1.15em}
+.math-pair .equation {margin:0}
+.equation {
+  display:block;
+  margin:1em 0;
+  max-width:100%;
+  color:var(--ink);
+  text-align:center;
+  font-size:clamp(20px,1.8vw,25px);
+  overflow-x:auto;
+  scrollbar-width:thin;
+  padding:4px 0;
+}
+.equation math {
+  display:inline math;
+  vertical-align:middle;
+  math-style:normal;
+  font-size:1em;
+  white-space:nowrap;
+}
+.equation math mtd {padding:.14em .36em}
+math mtd {padding:.09em .27em}
+.ref .symbol-note .equation {
+  font-size:clamp(21px,1.9vw,28px);
+  text-align:left;
+  clear:both;
+  margin:0 0 .45em;
+}
+.ref .symbol-note:has(.equation) {clear:both}
+.ref .entry-body:has(.equation) #ref-figure {margin-top:0;margin-bottom:0}
+.ref .entry-body:has(.equation) h2 {margin-bottom:18px}
+.ref .ref-set summary math {font-size:1.12em}
+#matrices math {color:inherit}
+#formula {display:flex;flex-wrap:wrap;gap:3px 4px;justify-content:center;align-items:center}
+#formula math {font-size:20px;vertical-align:middle}
+#formula:has(math) {line-height:1.2}
+#formula msub {color:var(--mint)}
+#one-point math {justify-self:end}
+.bar code:has(math) {overflow:visible}
+.bar math {font-size:1.22em}
+#formula .factor-a {color:var(--blue)}
+#formula .factor-b {color:var(--violet)}
+#formula .answer {color:var(--mint)}
+#one-point math {font-size:19px}
+#one-point {background:var(--panel,#eef1fa);color:var(--ink);border-color:var(--stroke)}
+.ex-result math,.entries .entry-body math {vertical-align:middle}
+@media (max-width:550px) {
+  .ref .symbol-note .equation,.equation {font-size:clamp(17px,5.25vw,22px)}
+  .equation math mtd {padding:.12em .23em}
+  #formula math {font-size:18px}
+  #one-point {padding:14px;gap:8px}
+}
