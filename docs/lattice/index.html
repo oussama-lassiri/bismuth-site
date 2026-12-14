@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-base="../../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lattice QCD · Bismuth</title><meta name="description" content="Set up a Wilson–Clover operator, check a solution and form a meson correlation table.">
+<meta property="og:title" content="Lattice QCD · Bismuth"><meta property="og:description" content="Set up a Wilson–Clover operator, check a solution and form a meson correlation table.">
+<meta name="theme-color" content="#f8f9fc">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/machine.css"><link rel="stylesheet" href="../../assets/atlas.css">
+<script defer src="../../assets/index.js"></script><script defer src="../../assets/site.js"></script>
+</head>
+<body class="docs"><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top"><div class="identity"><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a></div><nav id="nav" aria-label="Main"><a href="../../docs/" aria-current="page">Docs</a><a href="../../reference/" >API reference</a><a href="../../examples/" >Examples</a><a href="../../lab/" >Matrix Lab</a><a href="../../benchmarks/" >Benchmarks</a><a href="../../project/" >Project</a></nav>
+<button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg><span>Search docs</span><kbd>/</kbd></button>
+<a class="get-started" href="../../docs/">Get started <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="main"><div class="guide wrap"><aside class="guide-nav"><h3>Documentation</h3><a href="../../docs/" >Get started</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/c/" >C and Fortran interfaces</a><a href="../../docs/lattice/" aria-current="page">Lattice QCD</a><a href="../../docs/performance/" >Performance and accuracy</a><a href="../../docs/troubleshooting/" >Troubleshooting</a>
+          <div class="aside-meta">Source snapshot <code>a018adea</code></div></aside>
+          <details class="guide-menu"><summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Documentation <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><a href="../../docs/" >Get started</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/c/" >C and Fortran interfaces</a><a href="../../docs/lattice/" aria-current="page">Lattice QCD</a><a href="../../docs/performance/" >Performance and accuracy</a><a href="../../docs/troubleshooting/" >Troubleshooting</a></details>
+          <article><h1>Lattice QCD</h1><p class="lead">Set up a Wilson–Clover operator, check a solution and form a meson correlation table.</p><h2 id="model">Set up a small lattice</h2>
+<p>For lattice quantum chromodynamics (QCD), Bismuth provides a Wilson–Clover operator, solvers for one or many sources, and routines for distillation and meson contractions. Start with a unit gauge field to check your memory layout and residual calculation.</p>
+<p>The four lattice extents are <code>[Lt, Lx, Ly, Lz]</code>. Each must be even and at least two. The operator uses antiperiodic time boundary conditions. Rust spinor fields use even–odd site ordering. Each site holds four spins, three colors and a complex pair for every component.</p>
+<h2 id="point">Solve a point source</h2>
+<p>This CPU example places a unit source at the origin and solves Dx = b. The small test geometry and example mass make it a useful first check. Physical inputs require a suitable gauge field and parameters.</p>
+<div class="listing"><div class="code-head"><span>dirac.rs</span><a download href="../../examples/files/dirac.rs" aria-label="Download dirac.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy dirac.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::dirac::{GaugeField, Lattice, op::DiracOp};
+use bismuth::dirac::solver::{solve_single_bicgstab, true_rel_residual};
+
+fn main() {
+    let gauge = GaugeField::unit(Lattice::new([4, 4, 4, 4]));
+    let op = DiracOp::new(&amp;gauge, 0.5, 1.0);
+    let mut b = vec![[[[0.; 2]; 3]; 4]; gauge.lat.vol];
+    b[0][0][0][0] = 1.; // Point source at the origin
+    let (x, stats) = solve_single_bicgstab(&amp;op, &amp;b, 1e-10, 500);
+    let residual = true_rel_residual(&amp;op, &amp;x, &amp;b);
+    assert!(stats.converged &amp;&amp; residual &lt;= 1e-10);
+    println!(&quot;relative residual = {residual:e}&quot;);
+}</code></pre></div>
+<p>Check both the convergence flag and <code>‖Dx − b‖₂ / ‖b‖₂</code>. The example recomputes this value in double precision using the full operator. A residual for the reduced even-site system alone cannot verify the reconstructed solution.</p>
+<h2 id="sources">Solve several sources</h2>
+<p>Reuse the operator and pass a slice of source fields to <a href="../../reference/#dirac-solver-solve_mrhs_bicgstab">solve_mrhs_bicgstab</a>. Each field has one spinor per lattice site. Inspect <code>max_true_rel_res</code> and verify each solution separately. For a memory budget, allow at least 192 bytes per site for each f64 spinor field, plus solution and working storage.</p>
+<h2 id="native">Use the C interface</h2>
+<p>The <a href="../../docs/c/">capi build</a> exports an opaque CPU handle. Its external site order is lexicographic with z varying fastest. Convert internal even–odd arrays explicitly.</p>
+<ol><li>Call <a href="../../reference/#bismuth_dirac_setup">bismuth_dirac_setup</a> with the four dimensions, mass and clover coefficient. A null link pointer selects unit links. Otherwise supply 4 × 18 doubles per site, one row-major complex 3 × 3 matrix per direction. Check for a null handle.</li>
+<li>Pass consecutive source fields and an output buffer of equal length to <a href="../../reference/#bismuth_dirac_solve_mrhs">bismuth_dirac_solve_mrhs</a>. Each site has 24 doubles ordered by spin, color and real then imaginary component. Supply a positive finite tolerance and iteration cap.</li>
+<li>Zero means convergence within tolerance. One means convergence failed. Negative values signal failure before a verified answer. The optional iteration counter reports inner matrix-vector products.</li>
+<li>Call <a href="../../reference/#bismuth_dirac_destroy">bismuth_dirac_destroy</a> once when you finish using the handle.</li></ol>
+<h2 id="mesons">Construct a meson table</h2>
+<p>The Rust routine <a href="../../reference/#complex-meson_correlators">meson_correlators</a> computes the negative trace of the product of sink, forward propagator, source and reverse propagator. Use a positive even n, full column-major complex n × n propagators and one output per sink–source pair. The sink index varies fastest. Reuse the scratch vector across calls.</p>
+<div class="listing"><div class="code-head"><span>meson.rs</span><a download href="../../examples/files/meson.rs" aria-label="Download meson.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy meson.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::complex::{meson_correlators, MesonOp};
+
+fn main() {
+    let id = [[1., 0.], [0., 0.], [0., 0.], [1., 0.]];
+    let bank = [MesonOp::Diagonal(&amp;[1., 1.])];
+    let mut scratch = Vec::new();
+    let mut out = [[0., 0.]];
+    meson_correlators(2, &amp;bank, &amp;bank, &amp;id, &amp;id, &amp;mut scratch, &amp;mut out);
+    assert_eq!(out[0], [-2., 0.]); // Negative trace of the identity
+    println!(&quot;{out:?}&quot;);
+}</code></pre></div>
+<p>For distillation, <a href="../../reference/#dirac-distill-build_perambulator_slice">build_perambulator_slice</a> streams source batches through a solver callback and projects onto a basis at each sink time. An orthonormal random basis is useful for a test. Supply the physical basis for production data.</p>
+<h2 id="cuda">Where CUDA fits</h2>
+<p>The source tree also includes CUDA implementations for specialized workloads in <code>gpu/</code>. The CPU Cargo commands in these guides do not build those files or dispatch to a GPU. The examples on this site exercise the Rust CPU path and the shared CPU library.</p>
+
+          <nav class="step-nav"><a href="../../docs/c/"><small>Previous</small>C and Fortran interfaces</a>
+          <a href="../../docs/performance/"><small>Next</small>Performance and accuracy <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+          <aside class="outline"><h3>On this page</h3><a href="#model">Set up a small lattice</a><a href="#point">Solve a point source</a><a href="#sources">Solve several sources</a><a href="#native">Use the C interface</a><a href="#mesons">Construct a meson table</a><a href="#cuda">Where CUDA fits</a></aside></div></main>
+<footer><div class="wrap"><div><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a><p>Dense linear algebra for Rust.</p></div>
+<nav aria-label="Footer"><a href="../../docs/">Get started</a><a href="../../project/#contributing">Contributing</a><a href="../../project/#source">Source access</a>
+<a href="../../project/#version">Version a018adea</a></nav></div></footer>
+<dialog id="finder" aria-label="Search documentation"><div class="search-bar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg>
+<input id="query" type="search" autocomplete="off" aria-label="Search all guides, examples and APIs" placeholder="Search guides, examples and APIs">
+<button data-close aria-label="Close search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div>
+<div class="keys"><span>↑ ↓ Navigate</span><span>Enter Open</span><span>Esc Close</span></div></dialog>
+</body></html>

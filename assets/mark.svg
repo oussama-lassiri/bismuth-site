@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#213bf2">
+  <path id="fold" d="M1 12C14-4 28 16 42 3L47 1C35 24 20 2 6 11L1 14Z"/>
+  <use href="#fold" y="10"/>
+  <use href="#fold" y="20"/>
+  <use href="#fold" y="30"/>
+</svg>

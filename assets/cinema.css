@@ -1,0 +1,1256 @@
+/* One full-bleed shot. The header and title are ordinary page content above it. */
+.has-film header {
+  position: sticky;
+  top: 0;
+  margin-bottom: -84px;
+  background: none;
+  backdrop-filter: none;
+  transition: background-color .2s;
+}
+
+.has-film header.raised {
+  background: #f7f9fef5;
+  backdrop-filter: blur(16px);
+  border-color: #14285514
+}
+
+@media(max-width:920px) {
+  .has-film header {
+    margin-bottom: -65px
+  }
+}
+
+.has-film #search {
+  background: #fff5;
+  border-color: #24376229;
+  color: var(--ink)
+}
+
+.has-film #search:hover {
+  background: #fffa
+}
+
+.has-film #search kbd {
+  border-color: #26365538
+}
+
+.cinematic {
+  border: 0
+}
+
+.cinematic #landscape,
+.cinematic .plot-nav {
+  display: none
+}
+
+.cinematic .field {
+  height: 100svh;
+  min-height: 650px;
+  max-height: 1300px;
+  background: #eaf1ff;
+}
+
+.cinematic .cover-copy,
+#theatre {
+  width: calc(100% - var(--gutter)*2);
+  max-width: 1700px;
+}
+
+.cinematic .cover-copy {
+  margin-top: clamp(127px, 18svh, 260px)
+}
+
+.cinematic .cover-copy h1 {
+  font-size: clamp(100px, min(13.45vw, 22svh), 260px)
+}
+
+.cinematic .cover-copy p {
+  font-size: clamp(19px, min(1.63vw, 2.77svh), 32px)
+}
+
+#back-film {
+  margin-left: 21px;
+  pointer-events: auto;
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -.03em;
+  padding: 11px 3px;
+}
+
+#back-film:hover {
+  color: var(--blue)
+}
+
+#back-film .ic {
+  width: 16px
+}
+
+.cinematic #back-film {
+  display: none
+}
+
+#cinema,
+#reel,
+#reel img,
+#film,
+#cinema:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+#cinema {
+  --pigment: #203bee;
+  --foot: clamp(25px, 5.25svh, 74px);
+
+  background: radial-gradient(ellipse at 18% 44%, white 9%, #f3f6fc 55%, color-mix(in srgb, var(--pigment) 10%, #ebf2ff));
+}
+
+#cinema:after {
+  content: "";
+  pointer-events: none;
+  top: auto;
+  height: 36%;
+  background: linear-gradient(to top, #010c2dab, #081b4300);
+}
+
+#film,
+#sculpture {
+  opacity: 0
+}
+
+#film.ready {
+  opacity: 1
+}
+
+#reel,
+#cinema:after,
+#sculpture {
+  transition: opacity .8s cubic-bezier(.45, 0, .15, 1);
+}
+
+#sculpture {
+  position: absolute;
+  width: min(48vw, 79svh, 960px);
+  aspect-ratio: 1;
+  left: 74%;
+  top: 51%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#sculpture:before {
+  content: "";
+  position: absolute;
+  inset: auto 10% -3%;
+  height: 11%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--pigment) 18%, transparent), transparent 68%);
+  transition: background .8s;
+}
+
+#form-view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%
+}
+
+#cinema.live #reel,
+#cinema.live:after {
+  opacity: 0
+}
+
+#cinema.live #sculpture {
+  opacity: 1
+}
+
+#theatre {
+  position: relative;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#theatre button,
+#theatre input,
+#scenes {
+  pointer-events: auto
+}
+
+#film-controls,
+.transport-strip,
+.studio-links,
+.studio-head,
+.tempo {
+  display: flex;
+  align-items: center;
+}
+
+#film-controls {
+  position: absolute;
+  inset: auto 0 var(--foot);
+  justify-content: space-between;
+  color: white;
+  font-size: 15px;
+  font-weight: 540;
+  letter-spacing: -.025em;
+  transition: color .65s;
+}
+
+#cinema.live #film-controls {
+  color: var(--ink)
+}
+
+#film-controls button {
+  min-height: 42px;
+  white-space: nowrap;
+  transition: background .24s, color .24s, transform .24s
+}
+
+#film-controls button:focus-visible {
+  outline-color: currentColor
+}
+
+#film-controls button:active {
+  transform: scale(.96)
+}
+
+#film-controls button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent)
+}
+
+#film-controls .round-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.transport-strip {
+  gap: 10px
+}
+
+.studio-links {
+  gap: 15px
+}
+
+#film-play {
+  border: 1px solid color-mix(in srgb, currentColor 66%, transparent)
+}
+
+#film-play .ic {
+  fill: currentColor;
+  stroke-width: .5;
+  width: 21px;
+  height: 21px
+}
+
+#film-play.paused .ic:first-child,
+#film-play:not(.paused) .ic:last-child {
+  display: none
+}
+
+#film-play.paused .ic:last-child {
+  margin-left: 2px
+}
+
+.scene-name {
+  display: grid;
+  height: 42px;
+  align-content: center;
+  width: clamp(123px, 10.2vw, 186px);
+  margin: 0 8px 0 6px;
+}
+
+#scene-name {
+  line-height: 21px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis
+}
+
+#theatre input[type=range] {
+  --rail: color-mix(in srgb, currentColor 30%, transparent);
+  --fill: currentColor;
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0;
+  background: linear-gradient(to right, var(--fill) var(--pos), var(--rail) var(--pos)) center / 100% 2px no-repeat;
+  width: 100%;
+  height: 21px;
+  cursor: pointer;
+  display: block;
+  margin: 0;
+}
+
+#theatre input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--fill);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 0;
+}
+
+#theatre input[type=range]::-moz-range-thumb {
+  background: var(--fill);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 0
+}
+
+#seek-film::-webkit-slider-thumb {
+  opacity: 0
+}
+
+#seek-film:is(:focus-visible, :hover)::-webkit-slider-thumb {
+  opacity: 1
+}
+
+#endless,
+#film-math {
+  padding: 0 12px;
+  border-radius: 28px
+}
+
+#endless .ic {
+  width: 23px;
+  height: 23px
+}
+
+#endless[aria-pressed=true] {
+  box-shadow: inset 0 0 0 1px currentColor
+}
+
+#endless[aria-pressed=true] .ic {
+  stroke-width: 2.4
+}
+
+#film-math .ic {
+  width: 17px
+}
+
+#studio-open {
+  padding: 0 17px;
+  gap: 11px;
+  border-radius: 28px;
+  color: var(--ink);
+  height: 46px;
+  background: #fcfdff;
+  box-shadow: 0 4px 14px #06194317;
+}
+
+.live #studio-open {
+  border: 1px solid #142a5629
+}
+
+#film-controls #studio-open:hover {
+  background: #e8ecf6
+}
+
+#studio-open i {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 65% 27%, #fff5b4 0%, #fd906a 21%, #c95fdf 39%, #1643e2 65%, #0df7ff 87%, #274f77);
+  box-shadow: inset -1px -2px 3px #20196755;
+}
+
+#scene-notice:not(:empty) {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--foot) + 71px);
+  border-radius: 6px;
+  background: #0b1528f0;
+  color: white;
+  padding: 10px 16px;
+  font-size: 14px;
+  letter-spacing: -.02em;
+}
+
+#scenes {
+  position: absolute;
+  top: 49%;
+  transform: translateY(-50%);
+  left: 0;
+  width: clamp(390px, 36vw, 534px);
+  padding: clamp(19px, 1.9vw, 30px);
+  border-radius: 19px;
+  background: #fcfdfff2;
+  border: 1px solid #b1c2dc96;
+  box-shadow: 0 8px 50px #0819470d, 0 30px 60px #102f7212;
+  color: var(--ink);
+  letter-spacing: -.028em;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  #scenes {
+    animation: develop .32s cubic-bezier(.2, .8, .2, 1)
+  }
+
+  @keyframes develop {
+    from {
+      opacity: 0;
+      translate: 0 8px
+    }
+
+    to {
+      opacity: 1;
+      translate: 0
+    }
+  }
+}
+
+.studio-head {
+  gap: 12px;
+  margin-bottom: 13px
+}
+
+.studio-head h2 {
+  font: 500 clamp(31px, 2.65vw, 42px)/1 Newsreader, serif;
+  letter-spacing: -.055em;
+  margin: 4px auto 0 0;
+  outline: none;
+}
+
+.studio-head button,
+#original {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 550;
+  gap: 6px;
+  min-height: 32px
+}
+
+#scenes button:hover {
+  color: var(--blue)
+}
+
+#scenes .ic {
+  width: 16px;
+  height: 16px
+}
+
+#hide-studio {
+  width: 30px
+}
+
+#hide-studio .ic {
+  width: 20px;
+  height: 20px
+}
+
+.studio-tabs {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #ccd4e5;
+  margin-bottom: 14px;
+}
+
+.studio-tabs button {
+  font-size: 15px;
+  font-weight: 560;
+  letter-spacing: -.025em;
+  padding: 11px 0 10px;
+  border-bottom: 2px solid transparent
+}
+
+.studio-tabs [aria-pressed=true] {
+  color: var(--blue);
+  border-color: currentColor
+}
+
+#bank {
+  --slot: clamp(60px, 8.8svh, 88px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: var(--slot);
+  height: calc(var(--slot)*4 + 18px);
+  gap: 6px;
+  align-content: start;
+}
+
+#bank:is([data-type=motion], [data-type=blend]) {
+  grid-template-columns: repeat(2, 1fr)
+}
+
+#bank button {
+  position: relative;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  font-weight: 510;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #eef2f8;
+  color: #182947;
+}
+
+#bank button:hover {
+  background: #e1e9fa
+}
+
+#bank button[aria-pressed=true] {
+  border-color: currentColor;
+  color: var(--blue);
+  background: #e9edff
+}
+
+#bank button:focus-visible {
+  outline-offset: 0
+}
+
+#bank canvas,
+#bank svg {
+  height: calc(var(--slot) - 30px);
+  width: 100%;
+  object-fit: contain;
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.3;
+}
+
+#bank i {
+  width: 72%;
+  height: calc(var(--slot) - 38px);
+  border-radius: 5px
+}
+
+.tempo {
+  font-size: 13px;
+  font-weight: 540;
+  gap: 11px;
+  margin-top: 16px
+}
+
+#theatre #tempo {
+  --fill: var(--blue);
+  flex: 1;
+  min-width: 45px;
+  max-width: 142px;
+  --rail: #cbd4e4
+}
+
+.tempo output {
+  min-width: 48px;
+  font: 12px var(--mono);
+  letter-spacing: -.055em
+}
+
+#original {
+  margin-left: auto
+}
+
+.studio-note {
+  font-size: 13px;
+  letter-spacing: -.02em;
+  margin-top: 8px;
+  line-height: 1.45;
+  color: #515e75
+}
+
+#leave-focus {
+  display: none
+}
+
+.watching {
+  overflow: hidden
+}
+
+.watching header {
+  visibility: hidden
+}
+
+.solo #sculpture {
+  width: min(92vw, 90svh);
+  top: 49%;
+  left: 50%
+}
+
+.solo #film-controls {
+  display: none
+}
+
+.solo #cinema:after {
+  opacity: 0
+}
+
+.solo #leave-focus {
+  display: flex;
+  position: absolute;
+  top: 24px;
+  right: 0;
+  font-size: 14px;
+  padding: 12px 17px;
+  background: #ffffffdf;
+  border: 1px solid #11213526;
+  border-radius: 28px;
+  opacity: 0;
+  transition: opacity .45s 1.8s;
+}
+
+.solo.awake #leave-focus,
+.solo #leave-focus:is(:hover, :focus-visible) {
+  opacity: 1;
+  transition: opacity .16s
+}
+
+.solo:not(.awake) {
+  cursor: none
+}
+
+@media(max-height:810px) and (min-width:740px) {
+  .cinematic .field {
+    min-height: 680px
+  }
+
+  .cinematic .cover-copy {
+    margin-top: clamp(101px, 16.3svh, 132px)
+  }
+
+  .cinematic .cover-copy p {
+    margin: 10px 0 24px
+  }
+
+  #cinema {
+    --foot: 25px
+  }
+
+  #scenes {
+    padding: 17px 22px;
+    top: 50%
+  }
+
+  #bank {
+    --slot: clamp(56px, 8.1svh, 65px)
+  }
+
+  .studio-head,
+  .studio-tabs {
+    margin-bottom: 7px
+  }
+
+  .studio-note {
+    margin-top: 3px
+  }
+
+  .tempo {
+    margin-top: 8px
+  }
+}
+
+@media(max-width:1050px) {
+  .studio-links {
+    gap: 6px
+  }
+
+  .transport-strip {
+    gap: 3px
+  }
+
+  #film-controls {
+    font-size: 14px
+  }
+
+  .cinematic .cover-copy p {
+    font-size: clamp(16px, 1.95vw, 19px)
+  }
+
+  .cinematic .cover-copy h1 {
+    font-size: 13.6vw
+  }
+}
+
+@media(max-width:920px) {
+  #film-controls #endless span {
+    display: none
+  }
+
+  #film-controls #endless {
+    padding: 0 9px
+  }
+
+  .cinematic .cover-copy {
+    margin-top: 15.5svh
+  }
+
+  #film-controls .round-icon {
+    width: 40px;
+    height: 40px
+  }
+
+  .scene-name {
+    width: 110px
+  }
+
+  #studio-open {
+    padding: 0 12px
+  }
+
+  #scenes {
+    width: 360px;
+    padding-inline: 16px
+  }
+}
+
+@media(max-width:739px), (max-aspect-ratio:1/1) {
+  .cinematic .field {
+    min-height: 675px;
+    max-height: 1280px
+  }
+
+  .cinematic .cover-copy {
+    margin-top: clamp(92px, 13svh, 159px)
+  }
+
+  .cinematic .cover-copy h1 {
+    font-size: clamp(75px, min(24.4vw, 14svh), 170px)
+  }
+
+  .cinematic .cover-copy p {
+    font-size: clamp(16px, min(4.26vw, 2.15svh), 24px);
+    margin: 12px 0 22px;
+    max-width: 88vw
+  }
+
+  #cinema {
+    --foot: max(22px, env(safe-area-inset-bottom))
+  }
+
+  #sculpture {
+    width: min(88vw, 43svh);
+    left: 50%;
+    top: 65%
+  }
+
+  #film-controls {
+    flex-wrap: wrap;
+    gap: 12px
+  }
+
+  #film-math {
+    padding: 0 4px
+  }
+
+  .transport-strip {
+    gap: 7px
+  }
+
+  .studio-links {
+    margin-left: auto
+  }
+
+  #scenes {
+    width: 100%;
+    padding: 16px 18px 13px;
+    top: auto;
+    bottom: calc(var(--foot) + 67px);
+    transform: none
+  }
+
+  #bank {
+    --slot: 69px;
+    height: calc(var(--slot)*2 + 11px);
+    overflow: auto;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: minmax(76px, calc((100% - 18px)/4));
+    grid-template-rows: repeat(2, var(--slot));
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: #b3c2d7 transparent;
+  }
+
+  #bank button {
+    scroll-snap-align: start
+  }
+
+  #bank:is([data-type=motion], [data-type=blend]) {
+    grid-template-columns: none
+  }
+
+  .editing #sculpture {
+    top: calc((100% - 370px)/2);
+    width: min(74vw, calc(100svh - 485px))
+  }
+
+  .studio-head,
+  .studio-tabs {
+    margin-bottom: 7px
+  }
+
+  .studio-note {
+    margin-top: 4px
+  }
+
+  .tempo {
+    margin-top: 7px
+  }
+
+  #scene-notice:not(:empty) {
+    bottom: auto;
+    top: 78px
+  }
+}
+
+@media(max-width:739px) {
+  #film-controls {
+    gap: 5px;
+    flex-direction: column;
+    align-items: stretch
+  }
+
+  .scene-name {
+    flex: 1;
+    min-width: 0;
+    margin-inline: 7px
+  }
+
+  .transport-strip,
+  .studio-links {
+    justify-content: space-between;
+    width: 100%;
+    gap: 3px
+  }
+
+  #film-controls #endless span {
+    display: inline
+  }
+
+  #film-controls #endless {
+    gap: 6px;
+    padding: 0 6px
+  }
+
+  #film-controls #studio-open {
+    height: 40px;
+    min-height: 40px
+  }
+
+  #film-controls #studio-open i {
+    width: 16px;
+    height: 16px
+  }
+
+  #film-controls .round-icon {
+    width: 40px
+  }
+
+  #film-controls .ic {
+    width: 18px;
+    height: 18px
+  }
+
+  #scenes {
+    padding: 13px 15px 11px;
+    bottom: calc(var(--foot) + 102px)
+  }
+
+  #sculpture {
+    top: 63%;
+    width: min(90vw, 39svh)
+  }
+
+  .editing #sculpture {
+    top: calc((100% - 337px)/2);
+    width: clamp(142px, calc(100svh - 503px), 68vw)
+  }
+
+  .studio-head h2 {
+    font-size: 28px
+  }
+
+  .studio-head {
+    margin-bottom: 1px;
+    gap: 6px
+  }
+
+  .studio-tabs button {
+    font-size: 14px;
+    padding: 8px 0
+  }
+
+  #bank {
+    grid-auto-columns: minmax(69px, calc((100% - 20px)/4.3));
+    --slot: 65px
+  }
+
+  .tempo {
+    gap: 7px
+  }
+
+  .studio-note {
+    font-size: 12px;
+    text-wrap: pretty
+  }
+
+  .cinematic .cover-copy .start-now {
+    padding: 13px 17px
+  }
+
+  .studio-links #film-math {
+    margin-right: auto;
+    gap: 3px
+  }
+
+  #focus-scene {
+    margin-left: 7px
+  }
+
+  #cinema:after {
+    height: 34%;
+    background: linear-gradient(to top, #02092cbf 15%, #081b4300)
+  }
+}
+
+@media(max-width:399px) {
+  #film-controls {
+    font-size: 13px
+  }
+
+  .studio-head h2 {
+    font-size: 26px
+  }
+
+  #film-controls #studio-open {
+    gap: 6px;
+    padding: 0 10px
+  }
+
+  .studio-note {
+    font-size: 11.5px
+  }
+
+  #scenes {
+    padding-inline: 11px
+  }
+
+  #hide-studio {
+    width: 24px
+  }
+
+  .cinematic .cover-copy p {
+    text-wrap: balance
+  }
+
+  #back-film {
+    font-size: 13px;
+    margin-left: 12px;
+    gap: 5px
+  }
+
+  .tempo output {
+    min-width: 41px
+  }
+}
+
+@media(max-width:350px) {
+
+  #film-controls #endless span,
+  #film-math .ic,
+  .studio-note,
+  #copy-scene span {
+    display: none
+  }
+
+  #scenes {
+    padding-inline: 9px
+  }
+
+  #focus-scene {
+    margin-left: 0
+  }
+
+  .studio-tabs button {
+    font-size: 13px
+  }
+
+  #scenes .tempo,
+  #scenes #original {
+    font-size: 12px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  #cinema *,
+  #cinema:after {
+    transition: none !important;
+    animation: none !important
+  }
+
+  .solo #leave-focus {
+    opacity: 1
+  }
+}
+
+@media(scripting:none) {
+
+  #back-film,
+  #theatre,
+  #cinema:after {
+    display: none
+  }
+
+  .has-film header {
+    position: static;
+    margin-bottom: 0
+  }
+}
+
+.live #sculpture {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab
+}
+
+.live #sculpture:active {
+  cursor: grabbing
+}
+
+.live #sculpture:focus-visible {
+  border-radius: 50%
+}
+
+#cinema:not(.live) #film-controls {
+  text-shadow: 0 1px 5px #06113b85
+}
+
+#cinema:not(.live) #film-controls button:not(#studio-open) {
+  text-shadow: inherit
+}
+
+#cinema:not(.live) #film-controls svg {
+  filter: drop-shadow(0 1px 4px #07113966)
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .cinematic #sculpture {
+    transition: opacity .8s cubic-bezier(.45, 0, .15, 1), left .55s cubic-bezier(.23, .74, .3, 1), top .55s cubic-bezier(.23, .74, .3, 1), width .55s cubic-bezier(.23, .74, .3, 1);
+  }
+
+  #sculpture:before {
+    transition: opacity .4s
+  }
+}
+
+/* Keep the player in view on small phones and short landscape windows. */
+@media(max-width:739px) and (max-height:730px) {
+  .cinematic .field {
+    min-height: 570px
+  }
+
+  .cinematic .cover-copy {
+    margin-top: 80px
+  }
+
+  .cinematic .cover-copy h1 {
+    margin-top: 10px;
+    font-size: min(23.4vw, 12.5svh)
+  }
+
+  .cinematic .cover-copy p {
+    margin: 7px 0 15px;
+    line-height: 1.28
+  }
+
+  .cinematic .cover-copy .start-now {
+    padding: 10px 15px
+  }
+
+  #cinema {
+    --foot: max(10px, env(safe-area-inset-bottom))
+  }
+
+  #sculpture {
+    width: min(74vw, 34svh);
+    top: 65%
+  }
+
+  #scenes {
+    bottom: calc(var(--foot) + 99px)
+  }
+
+  #bank {
+    --slot: 58px
+  }
+
+  .studio-note {
+    display: none
+  }
+
+  .editing #sculpture {
+    top: calc((100% - 316px)/2);
+    width: clamp(115px, calc(100svh - 470px), 65vw)
+  }
+}
+
+@media(min-width:740px) and (max-height:679px), (min-width:560px) and (max-height:569px) {
+  .cinematic .field {
+    min-height: 390px
+  }
+
+  .cinematic .cover-copy {
+    margin-top: clamp(69px, 16.3svh, 117px)
+  }
+
+  .cinematic .cover-copy h1 {
+    font-size: min(13.45vw, 20svh);
+    margin-top: 14px
+  }
+
+  .cinematic .cover-copy p {
+    font-size: clamp(15px, 2.95svh, 19px);
+    margin: 7px 0 16px
+  }
+
+  .cinematic .cover-copy .start-now {
+    padding: 10px 16px
+  }
+
+  #cinema {
+    --foot: clamp(12px, 3svh, 22px)
+  }
+
+  .has-film header {
+    height: 60px;
+    margin-bottom: -60px
+  }
+
+  #scenes {
+    width: clamp(310px, 41vw, 420px);
+    padding: 10px 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    bottom: auto;
+  }
+
+  .studio-head h2 {
+    font-size: 25px
+  }
+
+  .studio-tabs button {
+    font-size: 13px;
+    padding: 5px 0
+  }
+
+  .studio-head {
+    margin: 0
+  }
+
+  .studio-tabs {
+    margin-bottom: 7px
+  }
+
+  .studio-note {
+    display: none
+  }
+
+  #bank,
+  #bank:is([data-type=motion], [data-type=blend]) {
+    --slot: clamp(58px, 12svh, 72px);
+    height: calc(var(--slot)*2 + 11px);
+    overflow: auto;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: minmax(70px, calc((100% - 20px)/4.3));
+    grid-template-rows: repeat(2, var(--slot));
+    scrollbar-width: thin;
+  }
+
+  .tempo {
+    margin-top: 1px;
+    gap: 6px
+  }
+
+  .tempo output {
+    min-width: 39px
+  }
+
+  #sculpture,
+  .editing #sculpture {
+    width: min(44vw, 70svh);
+    left: 74%;
+    top: 51%
+  }
+
+  #film-controls {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px
+  }
+
+  .studio-links,
+  .transport-strip {
+    width: auto;
+    gap: 2px
+  }
+
+  .scene-name {
+    min-width: 94px;
+    font-size: 12px
+  }
+
+  #endless span {
+    display: none
+  }
+}
+
+@media(min-width:560px) and (max-width:739px) and (max-height:569px) {
+
+  #film-math .ic,
+  #film-controls #endless span,
+  #studio-open i {
+    display: none
+  }
+
+  .cinematic .cover-copy p {
+    max-width: 48vw;
+    font-size: 14px
+  }
+
+  .studio-links #film-math {
+    font-size: 12px
+  }
+
+  #film-controls #studio-open {
+    font-size: 12px;
+    padding: 0 10px
+  }
+
+  #film-controls #focus-scene {
+    margin-left: 0
+  }
+
+  #film-controls .round-icon {
+    width: 34px;
+    height: 34px;
+    min-height: 34px
+  }
+
+  #sculpture,
+  .editing #sculpture {
+    width: min(39vw, 65svh);
+    left: 76%
+  }
+}
+
+@media(max-width:610px) and (max-height:569px) {
+  .scene-name {
+    display: none
+  }
+}
+
+.cinematic.solo .field {
+  min-height: 0;
+  max-height: none;
+  height: 100dvh
+}

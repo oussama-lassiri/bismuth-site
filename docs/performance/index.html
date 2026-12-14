@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-base="../../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance and accuracy · Bismuth</title><meta name="description" content="Choose a thread budget, verify the numerical result and measure the operation you use.">
+<meta property="og:title" content="Performance and accuracy · Bismuth"><meta property="og:description" content="Choose a thread budget, verify the numerical result and measure the operation you use.">
+<meta name="theme-color" content="#f8f9fc">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/machine.css"><link rel="stylesheet" href="../../assets/atlas.css">
+<script defer src="../../assets/index.js"></script><script defer src="../../assets/site.js"></script>
+</head>
+<body class="docs"><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top"><div class="identity"><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a></div><nav id="nav" aria-label="Main"><a href="../../docs/" aria-current="page">Docs</a><a href="../../reference/" >API reference</a><a href="../../examples/" >Examples</a><a href="../../lab/" >Matrix Lab</a><a href="../../benchmarks/" >Benchmarks</a><a href="../../project/" >Project</a></nav>
+<button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg><span>Search docs</span><kbd>/</kbd></button>
+<a class="get-started" href="../../docs/">Get started <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="main"><div class="guide wrap"><aside class="guide-nav"><h3>Documentation</h3><a href="../../docs/" >Get started</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/c/" >C and Fortran interfaces</a><a href="../../docs/lattice/" >Lattice QCD</a><a href="../../docs/performance/" aria-current="page">Performance and accuracy</a><a href="../../docs/troubleshooting/" >Troubleshooting</a>
+          <div class="aside-meta">Source snapshot <code>a018adea</code></div></aside>
+          <details class="guide-menu"><summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Documentation <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><a href="../../docs/" >Get started</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/c/" >C and Fortran interfaces</a><a href="../../docs/lattice/" >Lattice QCD</a><a href="../../docs/performance/" aria-current="page">Performance and accuracy</a><a href="../../docs/troubleshooting/" >Troubleshooting</a></details>
+          <article><h1>Performance and accuracy</h1><p class="lead">Choose a thread budget, verify the numerical result and measure the operation you use.</p><h2 id="target">Use a release build</h2>
+<p>Measure with <code>cargo run --release</code> or a release library. For dense operations on x86-64, runtime feature detection can select AVX2 and FMA kernels. The available hardware, problem dimensions and leading dimensions affect which path runs.</p>
+<h2 id="threads">Set the CPU budget first</h2>
+<p>The worker pool reads <code>std::thread::available_parallelism()</code> once. Set process affinity before first use. On Linux, inspect your available CPUs first. Choose a CPU in the allowed set for a single-core run.</p>
+<div class="listing"><div class="code-head"><span>Terminal</span>
+        <button data-copy title="Copy code" aria-label="Copy Terminal"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>taskset -pc $$</code></pre></div>
+<p>For example, if CPU 2 is allowed, run a built client as <code>taskset -c 2 ./target/release/bismuth-demo</code>. That tiny client checks the setup. Use representative problem sizes for timing. An OpenBLAS thread setting controls the comparison library. Set its thread budget separately.</p>
+<h2 id="accuracy">Choose a numerical check</h2>
+<ul><li><b>Multiplication.</b> Use an independent implementation or a small matrix with a known answer. Include nontrivial α and β and padded inputs.</li>
+<li><b>Solves.</b> Keep the original A and B. Recompute AX − B and normalize for their scale. Verify every right-hand side.</li>
+<li><b>Inversion.</b> Check I − AX in double precision. An exact identity for a tiny input does not establish accuracy on harder matrices.</li>
+<li><b>Dirac solves.</b> Apply the full operator after reconstruction and record the worst relative residual.</li></ul>
+<p>Reduction order may vary with the shape or thread budget. Compare within a justified tolerance. Exclude failures from speed rankings even if their elapsed times are short.</p>
+<h2 id="measure">Measure the work your application does</h2>
+<p>Record the library build, input seed, CPU affinity, thread count and shapes. Use fresh processes, rotate the execution order and keep the first call separate. Compare medians across repeated calls and multiple rounds. Small leads deserve a repeat on an idle host.</p>
+<p>Time the part you intend to optimize. For example, an inverse from LU factors excludes factorization. The cost of an entire solve includes it. Process peak RAM also includes library and allocator overhead.</p>
+<p><a href="../../benchmarks/">Explore a measured CPU comparison</a> with timings, throughput, memory use and numerical error.</p>
+
+          <nav class="step-nav"><a href="../../docs/lattice/"><small>Previous</small>Lattice QCD</a>
+          <a href="../../docs/troubleshooting/"><small>Next</small>Troubleshooting <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+          <aside class="outline"><h3>On this page</h3><a href="#target">Use a release build</a><a href="#threads">Set the CPU budget first</a><a href="#accuracy">Choose a numerical check</a><a href="#measure">Measure the work your application does</a></aside></div></main>
+<footer><div class="wrap"><div><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a><p>Dense linear algebra for Rust.</p></div>
+<nav aria-label="Footer"><a href="../../docs/">Get started</a><a href="../../project/#contributing">Contributing</a><a href="../../project/#source">Source access</a>
+<a href="../../project/#version">Version a018adea</a></nav></div></footer>
+<dialog id="finder" aria-label="Search documentation"><div class="search-bar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg>
+<input id="query" type="search" autocomplete="off" aria-label="Search all guides, examples and APIs" placeholder="Search guides, examples and APIs">
+<button data-close aria-label="Close search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div>
+<div class="keys"><span>↑ ↓ Navigate</span><span>Enter Open</span><span>Esc Close</span></div></dialog>
+</body></html>
