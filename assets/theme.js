@@ -1,12 +1,11 @@
 // Run before CSS so the saved palette is already set at first paint.
 (() => {
   const key = 'bismuth.theme';
-  const system = matchMedia('(prefers-color-scheme: dark)');
   let choice;
   try { choice = localStorage.getItem(key) } catch {}
   const root = document.documentElement;
   function apply() {
-    const dark = choice === 'dark' || (choice !== 'light' && system.matches);
+    const dark = choice !== 'light';
     const theme = dark ? 'dark' : 'light';
     const changed = theme !== root.dataset.theme;
     root.dataset.theme = theme;
@@ -20,7 +19,6 @@
     if (changed) document.dispatchEvent(new Event('themechange'));
   }
   apply();
-  system.addEventListener('change', apply);
   window.addEventListener('storage', e => {
     if (e.key === key || e.key === null) {
       choice = e.newValue;

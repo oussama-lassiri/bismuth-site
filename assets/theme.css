@@ -1,4 +1,4 @@
-/* Shared theme control. The system preference applies until the visitor chooses. */
+/* Shared theme control. Dark by default, with an explicit light override. */
 #theme {
   flex:none; width:40px;height:40px;border-radius:50%;
   color:var(--ink);outline-offset:1px;

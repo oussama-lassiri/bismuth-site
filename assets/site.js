@@ -204,54 +204,27 @@ document.addEventListener('click', async e => {
   }
 });
 
-function catalog() {
-  const lang = one('#lang'),
-    group = one('#group'),
-    filter = one('#filter');
-  const entries = all('.entries details');
+function exampleCatalog() {
+  const lang = one('#lang');
+  const entries = all('.entries .example');
   const initial = new URLSearchParams(location.search);
   if (Array.from(lang.options).some(option => option.value === initial.get('lang'))) lang.value = initial.get('lang');
 
-  const labels = new Map(entries.map(entry => [entry, terms([
-    entry.dataset.name,entry.dataset.group,entry.dataset.terms,one('summary',entry).textContent
-  ].join(' '))]));
   function apply() {
-    const tokens = terms(filter?.value || '').split(' ');
-    const hint = one('#jacobian-hint');
-    if (hint) hint.hidden = !tokens.includes('jacobian');
-    let count = 0;
-    for (const entry of entries) {
-      const label = labels.get(entry);
-      entry.hidden = !!((group?.value && entry.dataset.group !== group.value) ||
-        (lang.value && entry.dataset.lang !== lang.value) || !tokens.every(word => hasTerm(label,word)));
-      if (!entry.hidden) count++;
-    }
-    if (one('#found')) one('#found').textContent = count + ' ' + (count === 1 ? 'entry' : 'entries');
-    if (one('#none')) one('#none').hidden = !!count;
+    for (const entry of entries) entry.hidden = !!lang.value && entry.dataset.lang !== lang.value;
   }
-
-  function clear() {
-    [filter, lang, group].forEach(field => {
-      if (field) field.value = ''
-    });
-    apply();
-  }
-  [filter, group, lang].forEach(field => field?.addEventListener('input', apply));
-  one('[data-clear]')?.addEventListener('click', () => {
-    clear();
-    filter.focus()
-  });
-
   function reveal() {
     const item = document.getElementById(location.hash.slice(1));
-    if (item?.matches('.entries details')) {
-      if (item.hidden) clear();
+    if (item?.matches('.entries .example')) {
+      if (item.hidden) {
+        lang.value = '';
+        apply();
+      }
       item.open = true;
-      requestAnimationFrame(() => item.scrollIntoView({
-        block: 'start'
-      }));
+      requestAnimationFrame(() => item.scrollIntoView({block: 'start'}));
     }
   }
+  lang.addEventListener('input', apply);
   window.addEventListener('hashchange', reveal);
   apply();
   reveal();
@@ -422,7 +395,7 @@ function benchmarks() {
 }
 if (one('#op-query')) findOperations(one('#op-query'));
 if (one('#matrices')) matrixDemo();
-if (one('#lang')) catalog();
+if (one('.entries .example')) exampleCatalog();
 if (one('#operation')) window.addEventListener('DOMContentLoaded', benchmarks);
 if (one('.outline')) {
   const anchors = all('.outline a');
