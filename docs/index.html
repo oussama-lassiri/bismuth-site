@@ -21,15 +21,15 @@
 <a class="get-started" href="../docs/">Get started <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
 <main id="main"><div class="guide wrap"><aside class="guide-nav"><h3>Documentation</h3><a href="../docs/" aria-current="page">Get started</a><a href="../docs/operations/" >Find a function</a><a href="../docs/layout/" >Matrices and memory</a><a href="../docs/products/" >Matrix multiplication</a><a href="../docs/solves/" >Linear systems</a><a href="../docs/c/" >C and Fortran interfaces</a><a href="../docs/lattice/" >Lattice QCD</a><a href="../docs/performance/" >Performance and accuracy</a><a href="../docs/troubleshooting/" >Troubleshooting</a>
-          <div class="aside-meta">Source snapshot <code>e7d156fb</code></div></aside>
+          <div class="aside-meta">Source snapshot <code>d10eafbf</code></div></aside>
           <details class="guide-menu"><summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Documentation <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><a href="../docs/" aria-current="page">Get started</a><a href="../docs/operations/" >Find a function</a><a href="../docs/layout/" >Matrices and memory</a><a href="../docs/products/" >Matrix multiplication</a><a href="../docs/solves/" >Linear systems</a><a href="../docs/c/" >C and Fortran interfaces</a><a href="../docs/lattice/" >Lattice QCD</a><a href="../docs/performance/" >Performance and accuracy</a><a href="../docs/troubleshooting/" >Troubleshooting</a></details>
           <article><h1>Get started</h1><p class="lead">Find the call for your calculation, or build Bismuth from source and run your first matrix product.</p><section class="quick-index"><h2 id="functions">What do you want to calculate?</h2>
     <div><a href="../docs/operations/#lattice"><span>Solve a lattice system</span><code>solve_single_bicgstab</code><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../docs/operations/#lu"><span>Factor a matrix with LU</span><code>getrf_f64</code><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../docs/operations/#inverse"><span>Invert a matrix</span><code>invert_f64_checked</code><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../docs/operations/#jacobian"><span>Solve with your Jacobian</span><code>solve_f64_ir</code><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../docs/operations/#jacobi"><span>Try Jacobi iteration</span><code>solve_f64_auto</code><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../docs/operations/#multiply"><span>Multiply matrices</span><code>gemm_f64</code><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><a class="explore-api" href="../docs/operations/">Browse all 36 tasks <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     <a class="explore-api" href="../reference/">API reference (182) <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></section>
 <h2 id="source">Get the source</h2>
 <p>This is a source preview. If you have access, start with the source tree in a folder named <code>bismuth</code>. The crate is unpublished. You can <a href="../lab/#lab">try the matrix example</a> without the source.</p>
-<p>These instructions target Linux x86-64. The examples were checked with Rust 1.100.1, Cargo and source revision <code>e7d156fb</code>. You need a system linker and the OpenBLAS development library for Cargo’s build script.</p>
-<aside class="note"><b>Why install OpenBLAS?</b> The build script locates <code>libopenblas.so</code> for Bismuth’s tests and benchmarks, even with default features disabled. The Rust library itself has no runtime dependencies beyond Rust’s standard library.</aside>
+<p>These instructions target Linux x86-64. The examples were checked with Rust 1.100.1, Cargo and source revision <code>d10eafbf</code>. You need a system linker. The CPU core builds without OpenBLAS or network access.</p>
+<aside class="note"><b>Which manifest?</b> Use <code>core/Cargo.toml</code> for the standalone library. The repository’s top-level manifest also builds the comparison harness and requires <a href="../docs/troubleshooting/#openblas">OpenBLAS</a>.</aside>
 <h2 id="build">Build the library</h2>
 <p>From the directory containing the checkout, check your toolchain and build the CPU library.</p>
 <div class="listing"><div class="code-head"><span>Terminal</span>
@@ -37,8 +37,9 @@
         <pre tabindex="0"><code>rustc --version
 cargo --version
 cd bismuth
-cargo build --release --lib --no-default-features</code></pre></div>
-<p>If detection fails, set <code>OPENBLAS_LIB_DIR</code> to the directory containing <code>libopenblas.so</code>, then repeat the build. See <a href="../docs/troubleshooting/#openblas">OpenBLAS discovery</a> for details. For a build without the Cargo harness, use the <a href="#rustc">standalone Rust route</a>.</p>
+cargo build --release --locked --offline --manifest-path core/Cargo.toml
+cargo test --release --locked --offline --manifest-path core/Cargo.toml</code></pre></div>
+<p>Cargo places the library in <code>core/target/release/</code>. To use the compiler directly, see the <a href="#rustc">standalone Rust route</a>.</p>
 <h2 id="project">Create a Rust project</h2>
 <p>From inside <code>bismuth/</code>, create a sibling project. You can also <a href="../examples/bismuth-examples.zip" download>download the starter project</a> and unpack it beside the checkout. The archive includes the manifest and all eleven examples.</p>
 <div class="listing"><div class="code-head"><span>Terminal</span>
@@ -49,7 +50,7 @@ cd bismuth-demo</code></pre></div>
 <p>Add this line under the existing <code>[dependencies]</code> heading in <code>Cargo.toml</code>. The relative path points to the library checkout.</p>
 <div class="listing"><div class="code-head"><span>Cargo.toml</span>
         <button data-copy title="Copy code" aria-label="Copy Cargo.toml"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
-        <pre tabindex="0"><code>bismuth = { path = &quot;../bismuth&quot;, default-features = false }</code></pre></div>
+        <pre tabindex="0"><code>bismuth = { package = &quot;bismuth-core&quot;, path = &quot;../bismuth/core&quot; }</code></pre></div>
 <aside class="note"><b>Coming from <a href="../lab/">Matrix Lab</a>?</b> Choose a model, select <strong>View Rust code</strong> and save the download as <code>src/main.rs</code> in your demo project. Run <code>cargo run --release</code> to check every transformed coordinate. Compare the first vertex with the reading under <strong>How it works</strong>.</aside>
 <h2 id="multiply">Run your first product</h2>
 <p>Replace <code>src/main.rs</code> with the program below. Each entry of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mi>A</mi><mi>B</mi></mrow></math> comes from three products. For example, the first row of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math> and the first column of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> give <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mi>&#x000D7;</mi><mn>7</mn><mo>&#x0002B;</mo><mn>2</mn><mi>&#x000D7;</mi><mn>9</mn><mo>&#x0002B;</mo><mn>3</mn><mi>&#x000D7;</mi><mn>11</mn><mo>&#x0003D;</mo><mn>58</mn></mrow></math>.</span>
@@ -91,7 +92,7 @@ rustc --edition 2021 multiply.rs --extern bismuth=libbismuth.rlib -o multiply
           <aside class="outline"><h3>On this page</h3><a href="#functions">What do you want to calculate?</a><a href="#source">Get the source</a><a href="#build">Build the library</a><a href="#project">Create a Rust project</a><a href="#multiply">Run your first product</a><a href="#rustc">Build directly with rustc</a></aside></div></main>
 <footer><div class="wrap"><div><a class="brand" aria-label="Bismuth home" href="../"><img src="../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a><p>Dense linear algebra for Rust.</p></div>
 <nav aria-label="Footer"><a href="../docs/">Get started</a><a href="../project/#contributing">Contributing</a><a href="../project/#source">Source access</a>
-<a href="../project/#version">Version e7d156fb</a></nav></div></footer>
+<a href="../project/#version">Version d10eafbf</a></nav></div></footer>
 <dialog id="finder" aria-label="Search documentation"><div class="search-bar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg>
 <input id="query" type="search" autocomplete="off" aria-label="Search all guides, examples and APIs" placeholder="Search guides, examples and APIs">
 <button data-close aria-label="Close search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div>

@@ -21,13 +21,13 @@
 <a class="get-started" href="../../docs/">Get started <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
 <main id="main"><div class="guide wrap"><aside class="guide-nav"><h3>Documentation</h3><a href="../../docs/" >Get started</a><a href="../../docs/operations/" >Find a function</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/c/" aria-current="page">C and Fortran interfaces</a><a href="../../docs/lattice/" >Lattice QCD</a><a href="../../docs/performance/" >Performance and accuracy</a><a href="../../docs/troubleshooting/" >Troubleshooting</a>
-          <div class="aside-meta">Source snapshot <code>e7d156fb</code></div></aside>
+          <div class="aside-meta">Source snapshot <code>d10eafbf</code></div></aside>
           <details class="guide-menu"><summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Documentation <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><a href="../../docs/" >Get started</a><a href="../../docs/operations/" >Find a function</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/c/" aria-current="page">C and Fortran interfaces</a><a href="../../docs/lattice/" >Lattice QCD</a><a href="../../docs/performance/" >Performance and accuracy</a><a href="../../docs/troubleshooting/" >Troubleshooting</a></details>
           <article><h1>C and Fortran interfaces</h1><p class="lead">Build a shared library, call CBLAS and use the supported LAPACK symbols.</p><h2 id="build">Build the shared library</h2>
-<p>Follow the <a href="../../docs/#source">source prerequisites</a> first. From the Bismuth checkout, enable the optional <code>capi</code> feature. The release build creates <code>target/release/libbismuth.so</code>.</p>
+<p>Follow the <a href="../../docs/#source">source prerequisites</a> first. From the Bismuth checkout, enable the optional <code>capi</code> feature. The release build creates <code>core/target/release/libbismuth.so</code>.</p>
 <div class="listing"><div class="code-head"><span>Terminal</span>
         <button data-copy title="Copy code" aria-label="Copy Terminal"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
-        <pre tabindex="0"><code>cargo build --release --lib --no-default-features --features capi</code></pre></div>
+        <pre tabindex="0"><code>cargo build --release --manifest-path core/Cargo.toml --locked --offline --features capi</code></pre></div>
 <p>The declarations are in <code>include/bismuth.h</code>. This interface covers selected CBLAS and Fortran-compatible BLAS and LAPACK symbols. Check the <a href="../../reference/?lang=C">complete symbol list</a> before replacing any existing library.</p>
 <h2 id="link">Multiply from C</h2>
 <p>Save <a href="../../examples/files/multiply.c" download>multiply.c</a> in the parent directory of the Bismuth checkout. Use a separate output buffer. This call stores both operands and the result by row.</p>
@@ -52,8 +52,8 @@ int main(void) {
 <p>From the directory containing <code>multiply.c</code> and <code>bismuth/</code>, compile and run the program. The runtime search path points at this build on your machine.</p>
 <div class="listing"><div class="code-head"><span>Terminal</span>
         <button data-copy title="Copy code" aria-label="Copy Terminal"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
-        <pre tabindex="0"><code>cc -std=c11 multiply.c -Ibismuth/include -Lbismuth/target/release \
-  -Wl,-rpath,&quot;$PWD/bismuth/target/release&quot; -lbismuth -o product
+        <pre tabindex="0"><code>cc -std=c11 multiply.c -Ibismuth/include -Lbismuth/core/target/release \
+  -Wl,-rpath,&quot;$PWD/bismuth/core/target/release&quot; -lbismuth -o product
 ./product</code></pre></div>
 <p>The first row should be <code>58 64</code> and the second <code>139 154</code>. If you move the library, relink with the new runtime search path.</p>
 <h2 id="fortran">Use the Fortran-compatible symbols</h2>
@@ -82,7 +82,7 @@ int main(void) {
           <aside class="outline"><h3>On this page</h3><a href="#build">Build the shared library</a><a href="#link">Multiply from C</a><a href="#fortran">Use the Fortran-compatible symbols</a><a href="#buffers">Check buffers before calling</a></aside></div></main>
 <footer><div class="wrap"><div><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a><p>Dense linear algebra for Rust.</p></div>
 <nav aria-label="Footer"><a href="../../docs/">Get started</a><a href="../../project/#contributing">Contributing</a><a href="../../project/#source">Source access</a>
-<a href="../../project/#version">Version e7d156fb</a></nav></div></footer>
+<a href="../../project/#version">Version d10eafbf</a></nav></div></footer>
 <dialog id="finder" aria-label="Search documentation"><div class="search-bar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg>
 <input id="query" type="search" autocomplete="off" aria-label="Search all guides, examples and APIs" placeholder="Search guides, examples and APIs">
 <button data-close aria-label="Close search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div>

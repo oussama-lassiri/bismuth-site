@@ -21,10 +21,10 @@
 <a class="get-started" href="../../docs/">Get started <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
 <main id="main"><div class="guide wrap"><aside class="guide-nav"><h3>Documentation</h3><a href="../../docs/" >Get started</a><a href="../../docs/operations/" >Find a function</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/c/" >C and Fortran interfaces</a><a href="../../docs/lattice/" >Lattice QCD</a><a href="../../docs/performance/" >Performance and accuracy</a><a href="../../docs/troubleshooting/" aria-current="page">Troubleshooting</a>
-          <div class="aside-meta">Source snapshot <code>e7d156fb</code></div></aside>
+          <div class="aside-meta">Source snapshot <code>d10eafbf</code></div></aside>
           <details class="guide-menu"><summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Documentation <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><a href="../../docs/" >Get started</a><a href="../../docs/operations/" >Find a function</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/c/" >C and Fortran interfaces</a><a href="../../docs/lattice/" >Lattice QCD</a><a href="../../docs/performance/" >Performance and accuracy</a><a href="../../docs/troubleshooting/" aria-current="page">Troubleshooting</a></details>
           <article><h1>Troubleshooting</h1><p class="lead">Resolve build errors, incorrect shapes, library loading and failed numerical checks.</p><h2 id="openblas">Cargo cannot find libopenblas.so</h2>
-<p>Install the OpenBLAS development files for your system. Check the discovery path. A runtime-only package may contain a versioned shared object without the unversioned link.</p>
+<p>For a standalone build, use <a href="../../docs/#build">the core manifest</a>. For the comparison harness, install the OpenBLAS development files for your system. Check the discovery path. A runtime-only package may contain a versioned shared object without the unversioned link.</p>
 <div class="listing"><div class="code-head"><span>Terminal</span>
         <button data-copy title="Copy code" aria-label="Copy Terminal"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
         <pre tabindex="0"><code>pkg-config --libs openblas
@@ -42,7 +42,7 @@ cargo build --release --lib --no-default-features</code></pre></div>
 <p>Rebuild with <code>--features capi</code> and check the actual object. On Linux, inspect the dynamic symbol table from the checkout.</p>
 <div class="listing"><div class="code-head"><span>Terminal</span>
         <button data-copy title="Copy code" aria-label="Copy Terminal"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
-        <pre tabindex="0"><code>nm -D --defined-only target/release/libbismuth.so | grep cblas_dgemm</code></pre></div>
+        <pre tabindex="0"><code>nm -D --defined-only core/target/release/libbismuth.so | grep cblas_dgemm</code></pre></div>
 <p>If the symbol exists but your client fails to load, check the runtime search path and relink against the intended build. Make sure a different BLAS library has not supplied the same symbol.</p>
 <h2 id="shapes">The answer looks transposed or the call panics</h2>
 <p>Check the stored shape and count elements, including any padding, between successive rows or columns. Transposition changes the logical matrix only. Give each mutable output enough space. See the <a href="../../docs/layout/#stride">stride formulas</a>.</p>
@@ -56,7 +56,7 @@ cargo build --release --lib --no-default-features</code></pre></div>
           <aside class="outline"><h3>On this page</h3><a href="#openblas">Cargo cannot find libopenblas.so</a><a href="#path">Cargo cannot load the dependency</a><a href="#linker">Missing shared library or symbol</a><a href="#shapes">The answer looks transposed or the call panics</a><a href="#numerics">The solver returned an error</a><a href="#report">Report a reproducible problem</a></aside></div></main>
 <footer><div class="wrap"><div><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a><p>Dense linear algebra for Rust.</p></div>
 <nav aria-label="Footer"><a href="../../docs/">Get started</a><a href="../../project/#contributing">Contributing</a><a href="../../project/#source">Source access</a>
-<a href="../../project/#version">Version e7d156fb</a></nav></div></footer>
+<a href="../../project/#version">Version d10eafbf</a></nav></div></footer>
 <dialog id="finder" aria-label="Search documentation"><div class="search-bar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg>
 <input id="query" type="search" autocomplete="off" aria-label="Search all guides, examples and APIs" placeholder="Search guides, examples and APIs">
 <button data-close aria-label="Close search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div>
