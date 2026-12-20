@@ -1,0 +1,11 @@
+race,case,field_or_job,bismuth_solver,bismuth_s,rival_setting,rival_s,share,share_low,share_high,share_per_input_after_setup,bismuth_worst_error,job_worst_error
+gpu,Em1-like,em1-t48,DUET2-z4,16.0892,mg-k24-w8,47.8046,0.33656,0.33643,0.33672,,6.95e-11,
+gpu,Em1-like,em1-t58,DUET2-z4,16.2274,mg-k24-w8,47.9302,0.33851,0.33844,0.33941,,7.67e-11,
+gpu,Light,0x527641,DUET2-z3,32.2894,bicg-h8-r18,95.2776,0.33896,0.33842,0.33916,,6.63e-11,
+gpu,Light,0x527642,DUET2-z3,32.0093,bicg-h16-r18,95.1421,0.33644,0.33607,0.33658,,6.68e-11,
+gpu,Charm,0x527641,DUET2-z6,7.2107,bicg-h8-r18,20.9679,0.34362,0.34318,0.34434,,2.7e-11,
+gpu,Charm,0x527642,DUET2-z6,7.1935,bicg-h8-r18,20.9141,0.34405,0.34395,0.34488,,2.71e-11,
+cpu,Em1-like,em1like,duet,8.818,sap,19.882,0.443,0.442,0.449,0.428,,9.98e-11
+cpu,Em1 mass,em1,duet,8.104,sap3,17.816,0.455,0.454,0.458,0.438,,9.98e-11
+cpu,Light,light,duet,19.676,deflated,38.841,0.507,0.491,0.511,0.68,,9.93e-11
+cpu,Charm,charm,duet,3.461,sap,6.753,0.513,0.512,0.515,0.468,,9.94e-11

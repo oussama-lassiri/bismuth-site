@@ -1333,6 +1333,327 @@ thead th {
   max-width: 780px
 }
 
+/* Cluster races. One meter per case: the fill is Bismuth's time, the full track the rival's. */
+.race {
+  --rival: #8b93a7;
+  margin: 40px 0 52px
+}
+
+.race .bench-tools {
+  align-items: baseline;
+  gap: 6px 18px
+}
+
+.race .verdict {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--mint)
+}
+
+.race .verdict:before {
+  content: '✓';
+  margin-right: 7px
+}
+
+.race-sub {
+  margin: 8px 0 0;
+  max-width: 74ch;
+  font-size: 15px;
+  color: var(--dim)
+}
+
+.race-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 22px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text)
+}
+
+.race-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px
+}
+
+.race-key i {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--blue)
+}
+
+.race-key span+span i {
+  background: var(--rival)
+}
+
+.race-plot {
+  padding-top: 6px
+}
+
+.race .bar,
+.race-axis {
+  grid-template-columns: 232px 1fr 150px
+}
+
+.race .bar {
+  margin: 22px 0;
+  line-height: 1.35
+}
+
+.race .bar b,
+.race .bar small {
+  display: block
+}
+
+.race .bar>span b {
+  font-weight: 650;
+  letter-spacing: 0;
+  word-spacing: .08em
+}
+
+.race .bar small {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--dim)
+}
+
+.race .bar>div {
+  position: relative;
+  height: 14px;
+  background: var(--rival)
+}
+
+.race .bar i {
+  border-radius: 2px 0 0 2px;
+  box-shadow: 2px 0 0 #fff
+}
+
+.race.half .bar>div:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  bottom: -7px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+  box-shadow: 0 0 0 2px #fff
+}
+
+.race .bar code b {
+  font: 600 18px/1.2 var(--mono);
+  color: var(--text)
+}
+
+.race .bar code small {
+  font-family: var(--mono);
+  font-size: 12px
+}
+
+.race-axis {
+  display: grid;
+  gap: 15px;
+  margin-top: -8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dim)
+}
+
+.race-axis div {
+  position: relative;
+  height: 20px
+}
+
+.race-axis div span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap
+}
+
+.race-axis div span:last-child {
+  right: 0
+}
+
+.race.half .race-axis div span:nth-child(2) {
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text)
+}
+
+.race-foot {
+  margin: 22px 0 0;
+  padding-top: 19px;
+  border-top: 1px solid var(--stroke);
+  font-size: 15px;
+  color: var(--text)
+}
+
+.race-foot span {
+  color: var(--dim)
+}
+
+.races .timings td.opt {
+  font-family: inherit;
+  font-size: 13.5px
+}
+
+.races .timings .scored:before {
+  content: 'scored';
+  margin-right: 12px;
+  font: 600 11.5px Manrope, Arial, sans-serif;
+  color: var(--dim)
+}
+
+.races sup {
+  line-height: 0
+}
+
+.races .note a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px
+}
+
+.races .timings tr:hover {
+  background: none
+}
+
+.races #method,
+.races #limits,
+.races #records {
+  max-width: 780px
+}
+
+.races #limits ul {
+  margin: 0;
+  padding-left: 20px
+}
+
+.races #limits li {
+  margin: 0 0 12px;
+  padding-left: 4px
+}
+
+.race-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  flex-wrap: wrap;
+  margin: 44px 0 8px;
+  padding: 22px 26px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  color: var(--text);
+  text-decoration: none
+}
+
+.race-link b {
+  display: block;
+  font-size: 19px;
+  letter-spacing: -.024em
+}
+
+.race-link span:first-child {
+  max-width: 62ch;
+  font-size: 15px;
+  color: var(--dim)
+}
+
+.race-link b {
+  color: var(--text)
+}
+
+.race-link span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--blue);
+  white-space: nowrap
+}
+
+.race-link .ic {
+  width: 16px;
+  height: 16px
+}
+
+.race-link:hover {
+  border-color: var(--blue)
+}
+
+@media(max-width:700px) {
+  .race {
+    margin-block: 26px 36px
+  }
+
+  .race .bar {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 9px 12px;
+    margin: 20px 0
+  }
+
+  .race .bar>div {
+    grid-row: 2;
+    grid-column: 1/-1;
+    height: 12px
+  }
+
+  .race .bar code b {
+    font-size: 17px
+  }
+
+  .race-axis {
+    grid-template-columns: 1fr;
+    margin-top: -6px
+  }
+
+  .race-axis>span {
+    display: none
+  }
+
+  .race-link {
+    padding: 18px 16px;
+    margin-top: 32px
+  }
+
+  .races .timings .opt {
+    display: none
+  }
+
+  .races .timings tr>* {
+    min-width: 0;
+    padding-inline: 6px
+  }
+
+  .races .timings th {
+    font-size: 12px
+  }
+
+  .races .timings tr>*:first-child {
+    min-width: 84px;
+    padding-left: 9px
+  }
+
+  .races .timings tr>*:last-child {
+    padding-right: 9px
+  }
+
+  .races .timings .scored:before {
+    display: block;
+    margin: 0 0 2px
+  }
+}
+
 dialog {
   background: #f5f6ef;
   color: var(--text);

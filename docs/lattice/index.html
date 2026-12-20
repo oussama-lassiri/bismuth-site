@@ -187,6 +187,7 @@ fn main() {
 nvcc -ccbin g++-12 -std=c++17 -arch=compute_86 -code=compute_86 -O2 \
   -Xcompiler -fPIC --shared gpu/meson_gpu.cu -lcublas -o libmeson_gpu.so</code></pre></div>
 <p><a href="../../reference/?lang=CUDA">Inspect the CUDA signatures</a>. The published inventory checks exported names against the compiled libraries. For numerical verification, reapply the full double-precision operator to each solution, including both parities.</p>
+<p>A research solver that is not part of this version was <a href="../../benchmarks/lattice/">raced against QUDA and openQCD on a cluster</a>.</p>
 
           <nav class="step-nav"><a href="../../docs/c/"><small>Previous</small>C and Fortran interfaces</a>
           <a href="../../docs/performance/"><small>Next</small>Performance and accuracy <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>

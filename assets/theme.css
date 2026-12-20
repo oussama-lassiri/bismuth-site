@@ -112,6 +112,18 @@ html[data-theme=dark] {
 [data-theme=dark] .bar.openblas {--ink:#7dd8cf}
 [data-theme=dark] .bar>div {background:#233149}
 [data-theme=dark] dialog {background:var(--panel);border-color:var(--line)}
+[data-theme=dark] .race {--rival:#56698a}
+[data-theme=dark] .race .bar>div {background:var(--rival)}
+[data-theme=dark] .race-key span:first-child i {background:#88aaff}
+[data-theme=dark] :is(#gpu,#cpu) .verdict {color:var(--mint)}
+[data-theme=dark] .race .bar i {box-shadow:2px 0 0 var(--panel)}
+[data-theme=dark] .race.half .bar>div:after {background:var(--text);box-shadow:0 0 0 2px var(--panel)}
+[data-theme=dark] :is(.race-sub,.race .bar small,.race-axis,.race-foot span,.race-link span:first-child) {color:var(--dim)}
+[data-theme=dark] :is(.race-key,.race-foot,.race .bar code b,.race-link b,.race.half .race-axis div span:nth-child(2)) {color:var(--text)}
+[data-theme=dark] .races .note a {color:var(--blue);text-decoration-color:#627cbb}
+[data-theme=dark] .race-link {background:var(--panel);border-color:var(--line)}
+[data-theme=dark] .race-link:hover {border-color:var(--blue)}
+[data-theme=dark] .races #limits li {color:var(--copy)}
 [data-theme=dark] dialog::backdrop {background:#010610b8}
 
 /* Night projection, studio, and interactive surface */
