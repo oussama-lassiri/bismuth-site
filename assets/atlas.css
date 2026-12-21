@@ -1535,8 +1535,8 @@ thead th {
 }
 
 .home-races h2 {
-  font: 465 clamp(40px, 3.7vw, 66px)/1.04 Newsreader, serif;
-  letter-spacing: -.055em
+  font: 600 clamp(34px, 3.1vw, 54px)/1.06 Schibsted, sans-serif;
+  letter-spacing: -.05em
 }
 
 .home-races p {
@@ -1562,9 +1562,9 @@ thead th {
 }
 
 .home-races dt {
-  font: 465 clamp(52px, 5.3vw, 92px)/1 Newsreader, serif;
-  font-variant-numeric: lining-nums;
-  letter-spacing: -.05em;
+  font: 560 clamp(48px, 4.9vw, 84px)/1 Schibsted, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
   white-space: nowrap;
   color: var(--text)
 }

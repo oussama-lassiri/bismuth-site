@@ -54,8 +54,8 @@
                     <div class="task-info" hidden><a href="../docs/operations/#batch">Multiply a batch<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                     <a data-lang="Rust" href="../examples/#batch-rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-2 18"/></svg> batch.rs<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><p>Use slices for separate matrices or strided calls for regular spacing within a buffer.</p></div></details><details class="ref-set" data-parent="products" data-task="rank"
                     data-intent="Update a symmetric matrix rank k update syrk Gram matrix" data-primary="1">
-                    <summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>Symmetric updates<span>5</span></summary>
-                    <div class="call-list"><a href="#syrk_f64" title="syrk_f64" data-kind="Rust"><code>syrk_f64</code><small>Rust</small></a><a href="#syrk_f32" title="syrk_f32" data-kind="Rust"><code>syrk_f32</code><small>Rust</small></a><a href="#cblas_dsyrk" title="cblas_dsyrk" data-kind="C"><code>cblas_dsyrk</code><small>C</small></a><a href="#cblas_ssyrk" title="cblas_ssyrk" data-kind="C"><code>cblas_ssyrk</code><small>C</small></a><a href="#Uplo" title="Uplo" data-kind="Rust"><code>Uplo</code><small>Rust</small></a></div>
+                    <summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>Symmetric updates<span>7</span></summary>
+                    <div class="call-list"><a href="#syrk_f64" title="syrk_f64" data-kind="Rust"><code>syrk_f64</code><small>Rust</small></a><a href="#syrk_f32" title="syrk_f32" data-kind="Rust"><code>syrk_f32</code><small>Rust</small></a><a href="#cblas_dsyrk" title="cblas_dsyrk" data-kind="C"><code>cblas_dsyrk</code><small>C</small></a><a href="#cblas_ssyrk" title="cblas_ssyrk" data-kind="C"><code>cblas_ssyrk</code><small>C</small></a><a href="#dsyrk_" title="dsyrk_" data-kind="C"><code>dsyrk_</code><small>C</small></a><a href="#ssyrk_" title="ssyrk_" data-kind="C"><code>ssyrk_</code><small>C</small></a><a href="#Uplo" title="Uplo" data-kind="Rust"><code>Uplo</code><small>Rust</small></a></div>
                     <div class="task-info" hidden><a href="../docs/operations/#rank">Update a symmetric matrix<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                     <p>Choose a triangle for a symmetric rank-<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> update. The other triangle is unchanged.</p></div></details><details class="ref-set" data-parent="products" data-task="blas"
                     data-intent="Call a matrix product from C cblas c language fortran shared library ffi" data-primary="1">
@@ -69,8 +69,8 @@
                     <div class="task-info" hidden><a href="../docs/operations/#solve">Solve <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>X</mi><mo>&#x0003D;</mo><mi>B</mi></mrow></math><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                     <a data-lang="Rust" href="../examples/#solve-rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-2 18"/></svg> solve.rs<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a data-lang="C" href="../examples/#solve-c"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-2 18"/></svg> solve.c<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><p>For a checked double-precision solve, pass <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> in column order. Read the solution, residual and fallback flag.</p></div></details><details class="ref-set" data-parent="systems" data-task="triangular"
                     data-intent="Solve a triangular system back substitution forward trsm" data-primary="1">
-                    <summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>Triangular systems<span>8</span></summary>
-                    <div class="call-list"><a href="#trsm_f64" title="trsm_f64" data-kind="Rust"><code>trsm_f64</code><small>Rust</small></a><a href="#trsm_f32" title="trsm_f32" data-kind="Rust"><code>trsm_f32</code><small>Rust</small></a><a href="#cblas_dtrsm" title="cblas_dtrsm" data-kind="C"><code>cblas_dtrsm</code><small>C</small></a><a href="#cblas_strsm" title="cblas_strsm" data-kind="C"><code>cblas_strsm</code><small>C</small></a><a href="#Side" title="Side" data-kind="Rust"><code>Side</code><small>Rust</small></a><a href="#Diag" title="Diag" data-kind="Rust"><code>Diag</code><small>Rust</small></a><a href="#Uplo" title="Uplo" data-kind="Rust"><code>Uplo</code><small>Rust</small></a><a href="#Transpose" title="Transpose" data-kind="Rust"><code>Transpose</code><small>Rust</small></a></div>
+                    <summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>Triangular systems<span>10</span></summary>
+                    <div class="call-list"><a href="#trsm_f64" title="trsm_f64" data-kind="Rust"><code>trsm_f64</code><small>Rust</small></a><a href="#trsm_f32" title="trsm_f32" data-kind="Rust"><code>trsm_f32</code><small>Rust</small></a><a href="#cblas_dtrsm" title="cblas_dtrsm" data-kind="C"><code>cblas_dtrsm</code><small>C</small></a><a href="#cblas_strsm" title="cblas_strsm" data-kind="C"><code>cblas_strsm</code><small>C</small></a><a href="#dtrsm_" title="dtrsm_" data-kind="C"><code>dtrsm_</code><small>C</small></a><a href="#strsm_" title="strsm_" data-kind="C"><code>strsm_</code><small>C</small></a><a href="#Side" title="Side" data-kind="Rust"><code>Side</code><small>Rust</small></a><a href="#Diag" title="Diag" data-kind="Rust"><code>Diag</code><small>Rust</small></a><a href="#Uplo" title="Uplo" data-kind="Rust"><code>Uplo</code><small>Rust</small></a><a href="#Transpose" title="Transpose" data-kind="Rust"><code>Transpose</code><small>Rust</small></a></div>
                     <div class="task-info" hidden><a href="../docs/operations/#triangular">Solve a triangular system<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                     <p>Choose the side, triangle and diagonal convention. The result replaces <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math>.</span></p></div></details><details class="ref-set" data-parent="lu" data-task="lu"
                     data-intent="LU factorization and reuse lu decomposition lu factorise pivoting factor matrix solver" data-primary="2">
@@ -2843,6 +2843,104 @@ where
     const int *ldc
 );</code></pre></div><p>CPU library · <code>libbismuth.so</code> with the <code>capi</code> feature.</p>
           <div class="api-tasks"><a href="../docs/operations/#complex">Multiply complex matrices</a></div>
+          </div></details><details class="api-entry" id="dtrsm_" data-lang="C" data-name="dtrsm_"
+          data-terms="Products back substitution forward trsm">
+          <summary><code>dtrsm_</code> · C</summary>
+          <div class="entry-body">
+          <div class="symbol-meta"><span>C</span> / Function
+            <a href="../reference/#dtrsm_" class="symbol-link" aria-label="Permalink to dtrsm_"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Permalink</span></a>
+          </div>
+          <h2 tabindex="-1">dtrsm_</h2><p class="symbol-note"><span class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mi>X</mi><mo>&#x0003D;</mo><mi>&#x003B1;</mi><mi>B</mi><mspace width="1em" /><mtext>or</mtext><mspace width="1em" /><mi>X</mi><mi>T</mi><mo>&#x0003D;</mo><mi>&#x003B1;</mi><mi>B</mi></mrow></math></span>The triangular factor <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math> or <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mrow><mi>&#x00054;</mi></mrow></msup></mrow></math>.</span> Choose the side, then read the solution <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math> from the buffer for <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math>.</span> Unit diagonal mode treats every diagonal entry as one. Pass scalar arguments by address. Matrices use column-major storage.</p>
+          <div class="symbol-actions"><a href="../docs/c/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Guide<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+          <div class="listing"><div class="code-head"><span>include/bismuth.h</span>
+        <button data-copy title="Copy code" aria-label="Copy include/bismuth.h"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>void dtrsm_(
+    const char *side,
+    const char *uplo,
+    const char *ta,
+    const char *diag,
+    const int *m,
+    const int *n,
+    const double *alpha,
+    const double *a,
+    const int *lda,
+    double *b,
+    const int *ldb
+);</code></pre></div><p>CPU library · <code>libbismuth.so</code> with the <code>capi</code> feature.</p>
+          <div class="api-tasks"><a href="../docs/operations/#triangular">Solve a triangular system</a></div>
+          </div></details><details class="api-entry" id="strsm_" data-lang="C" data-name="strsm_"
+          data-terms="Products back substitution forward trsm">
+          <summary><code>strsm_</code> · C</summary>
+          <div class="entry-body">
+          <div class="symbol-meta"><span>C</span> / Function
+            <a href="../reference/#strsm_" class="symbol-link" aria-label="Permalink to strsm_"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Permalink</span></a>
+          </div>
+          <h2 tabindex="-1">strsm_</h2><p class="symbol-note"><span class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mi>X</mi><mo>&#x0003D;</mo><mi>&#x003B1;</mi><mi>B</mi><mspace width="1em" /><mtext>or</mtext><mspace width="1em" /><mi>X</mi><mi>T</mi><mo>&#x0003D;</mo><mi>&#x003B1;</mi><mi>B</mi></mrow></math></span>The triangular factor <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math> or <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mrow><mi>&#x00054;</mi></mrow></msup></mrow></math>.</span> Choose the side, then read the solution <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math> from the buffer for <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math>.</span> Unit diagonal mode treats every diagonal entry as one. Pass scalar arguments by address. Matrices use column-major storage.</p>
+          <div class="symbol-actions"><a href="../docs/c/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Guide<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+          <div class="listing"><div class="code-head"><span>include/bismuth.h</span>
+        <button data-copy title="Copy code" aria-label="Copy include/bismuth.h"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>void strsm_(
+    const char *side,
+    const char *uplo,
+    const char *ta,
+    const char *diag,
+    const int *m,
+    const int *n,
+    const float *alpha,
+    const float *a,
+    const int *lda,
+    float *b,
+    const int *ldb
+);</code></pre></div><p>CPU library · <code>libbismuth.so</code> with the <code>capi</code> feature.</p>
+          <div class="api-tasks"><a href="../docs/operations/#triangular">Solve a triangular system</a></div>
+          </div></details><details class="api-entry" id="dsyrk_" data-lang="C" data-name="dsyrk_"
+          data-terms="Products rank k update syrk Gram matrix">
+          <summary><code>dsyrk_</code> · C</summary>
+          <div class="entry-body">
+          <div class="symbol-meta"><span>C</span> / Function
+            <a href="../reference/#dsyrk_" class="symbol-link" aria-label="Permalink to dsyrk_"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Permalink</span></a>
+          </div>
+          <h2 tabindex="-1">dsyrk_</h2><p class="symbol-note"><span class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x02190;</mo><mi>&#x003B1;</mi><mspace width="0.167em" /><mi>M</mi><msup><mi>M</mi><mrow><mi>&#x00054;</mi></mrow></msup><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mi>C</mi></mrow></math></span>Choose <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><mi>A</mi></mrow></math> or <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><msup><mi>A</mi><mrow><mi>&#x00054;</mi></mrow></msup></mrow></math>.</span> Only the selected triangle of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> changes. Pass scalar arguments by address. Matrices use column-major storage.</p>
+          <div class="symbol-actions"><a href="../docs/c/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Guide<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+          <div class="listing"><div class="code-head"><span>include/bismuth.h</span>
+        <button data-copy title="Copy code" aria-label="Copy include/bismuth.h"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>void dsyrk_(
+    const char *uplo,
+    const char *trans,
+    const int *n,
+    const int *k,
+    const double *alpha,
+    const double *a,
+    const int *lda,
+    const double *beta,
+    double *c,
+    const int *ldc
+);</code></pre></div><p>CPU library · <code>libbismuth.so</code> with the <code>capi</code> feature.</p>
+          <div class="api-tasks"><a href="../docs/operations/#rank">Update a symmetric matrix</a></div>
+          </div></details><details class="api-entry" id="ssyrk_" data-lang="C" data-name="ssyrk_"
+          data-terms="Products rank k update syrk Gram matrix">
+          <summary><code>ssyrk_</code> · C</summary>
+          <div class="entry-body">
+          <div class="symbol-meta"><span>C</span> / Function
+            <a href="../reference/#ssyrk_" class="symbol-link" aria-label="Permalink to ssyrk_"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Permalink</span></a>
+          </div>
+          <h2 tabindex="-1">ssyrk_</h2><p class="symbol-note"><span class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x02190;</mo><mi>&#x003B1;</mi><mspace width="0.167em" /><mi>M</mi><msup><mi>M</mi><mrow><mi>&#x00054;</mi></mrow></msup><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mi>C</mi></mrow></math></span>Choose <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><mi>A</mi></mrow></math> or <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><msup><mi>A</mi><mrow><mi>&#x00054;</mi></mrow></msup></mrow></math>.</span> Only the selected triangle of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> changes. Pass scalar arguments by address. Matrices use column-major storage.</p>
+          <div class="symbol-actions"><a href="../docs/c/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Guide<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+          <div class="listing"><div class="code-head"><span>include/bismuth.h</span>
+        <button data-copy title="Copy code" aria-label="Copy include/bismuth.h"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>void ssyrk_(
+    const char *uplo,
+    const char *trans,
+    const int *n,
+    const int *k,
+    const float *alpha,
+    const float *a,
+    const int *lda,
+    const float *beta,
+    float *c,
+    const int *ldc
+);</code></pre></div><p>CPU library · <code>libbismuth.so</code> with the <code>capi</code> feature.</p>
+          <div class="api-tasks"><a href="../docs/operations/#rank">Update a symmetric matrix</a></div>
           </div></details><details class="api-entry" id="dgetrf_" data-lang="C" data-name="dgetrf_"
           data-terms="Solvers lu decomposition factorise pivoting factor matrix solver inverse inversion invert getri">
           <summary><code>dgetrf_</code> · C</summary>
@@ -3638,11 +3736,11 @@ where
               </div>
             </div>
           </div>
-          <div class="ref-revision"><span id="ref-total">182 symbols</span> · <a href="../project/#version">Revision d10eafbf</a></div>
+          <div class="ref-revision"><span id="ref-total">186 symbols</span> · <a href="../project/#version">Revision ba18b34c</a></div>
         </section></main>
 <footer><div class="wrap"><div><a class="brand" aria-label="Bismuth home" href="../"><img src="../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a><p>Dense linear algebra for Rust.</p></div>
 <nav aria-label="Footer"><a href="../docs/">Get started</a><a href="../project/#contributing">Contributing</a><a href="https://github.com/oussama-lassiri/bismuth">Source <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-<a href="../project/#version">Version d10eafbf</a></nav></div></footer>
+<a href="../project/#version">Version ba18b34c</a></nav></div></footer>
 <dialog id="finder" aria-label="Search documentation"><div class="search-bar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg>
 <input id="query" type="search" autocomplete="off" aria-label="Search all guides, examples and APIs" placeholder="Search guides, examples and APIs">
 <button data-close aria-label="Close search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div>

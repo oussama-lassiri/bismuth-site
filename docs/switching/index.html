@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-base="../../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching from OpenBLAS or MKL · Bismuth</title><meta name="description" content="Load Bismuth in front of an existing BLAS, check which calls it answered and limit its threads.">
+<meta property="og:title" content="Switching from OpenBLAS or MKL · Bismuth"><meta property="og:description" content="Load Bismuth in front of an existing BLAS, check which calls it answered and limit its threads.">
+<meta name="theme-color" content="#0b1019">
+<script src="../../assets/theme.js?v=2"></script>
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/machine.css"><link rel="stylesheet" href="../../assets/atlas.css">
+<script defer src="../../assets/index.js?v=2"></script><script defer src="../../assets/site.js?v=3"></script>
+<link rel="stylesheet" href="../../assets/guide.css"><link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../assets/notation.css">
+</head>
+<body class="docs"><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top"><div class="identity"><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a></div><nav id="nav" aria-label="Main"><a href="../../docs/" aria-current="page">Docs</a><a href="../../reference/" >API reference</a><a href="../../examples/" >Examples</a><a href="../../lab/" >Matrix Lab</a><a href="../../benchmarks/" >Benchmarks</a><a href="../../project/" >Project</a></nav>
+<button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg><span>Search docs</span><kbd>/</kbd></button>
+<button id="theme" aria-label="Dark theme" aria-pressed="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg></button>
+<a class="get-started" href="../../docs/">Get started <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="main"><div class="guide wrap"><aside class="guide-nav"><h3>Documentation</h3><a href="../../docs/" >Get started</a><a href="../../docs/operations/" >Find a function</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/c/" >C and Fortran interfaces</a><a href="../../docs/switching/" aria-current="page">Switching from OpenBLAS or MKL</a><a href="../../docs/lattice/" >Lattice QCD</a><a href="../../docs/performance/" >Performance and accuracy</a><a href="../../docs/troubleshooting/" >Troubleshooting</a>
+          <div class="aside-meta">Source snapshot <code>ba18b34c</code></div></aside>
+          <details class="guide-menu"><summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Documentation <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><a href="../../docs/" >Get started</a><a href="../../docs/operations/" >Find a function</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/c/" >C and Fortran interfaces</a><a href="../../docs/switching/" aria-current="page">Switching from OpenBLAS or MKL</a><a href="../../docs/lattice/" >Lattice QCD</a><a href="../../docs/performance/" >Performance and accuracy</a><a href="../../docs/troubleshooting/" >Troubleshooting</a></details>
+          <article><h1>Switching from OpenBLAS or MKL</h1><p class="lead">Load Bismuth in front of an existing BLAS, check which calls it answered and limit its threads.</p><p>Bismuth can stand in front of the BLAS a program already uses. It answers the calls it implements and leaves every other call with the original library. Nothing is rebuilt, so you can try it, measure and go back.</p>
+<h2 id="covers">What Bismuth takes over</h2>
+<p>The shared library exports 38 symbols. They cover matrix multiplication, the triangular solve, the symmetric update, LU factorization with its solve and inverse, and Cholesky factorization with its solve and inverse. Each is available under its Fortran name, such as <code>dgemm_</code> or <code>dpotrf_</code>. The Level 3 routines also have CBLAS names. The <a href="../../reference/?lang=C">C reference</a> lists every symbol with its declaration.</p>
+<p>Any routine outside that list, for example <code>dtrmm_</code> or <code>dgesvd_</code>, still runs in your existing library. Whether its inner <code>dgemm_</code> or <code>dtrsm_</code> calls reach Bismuth depends on that library. A separate reference LAPACK looks those names up when the program starts, so they go to Bismuth. OpenBLAS and Intel oneMKL use their own inner kernels, so their LAPACK routines run exactly as before and only the calls your program makes itself are redirected.</p>
+<h2 id="preload">Try it without rebuilding</h2>
+<p><a href="../../docs/c/#build">Build the shared library</a>, then name it in <code>LD_PRELOAD</code> when you start the program.</p>
+<div class="listing"><div class="code-head"><span>Terminal</span>
+        <button data-copy title="Copy code" aria-label="Copy Terminal"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>LD_PRELOAD=/path/to/libbismuth.so ./your-program</code></pre></div>
+<p>This works when the program loads its BLAS as a shared library, under the standard symbol names, with 32-bit integers. That is the usual arrangement for a C or Fortran program linked against a system BLAS and LAPACK, and for a NumPy installed by a Linux distribution's package manager. It was checked in front of reference BLAS 3.12, OpenBLAS 0.3.34 and Intel oneMKL 2025.3.</p>
+<h2 id="link">Or link it in front</h2>
+<p>To make the choice permanent, place Bismuth before the existing libraries on the link line. Many toolchains drop a library that the program itself never calls directly. A program that only calls LAPACK would then lose Bismuth without any message. The two linker options keep it.</p>
+<div class="listing"><div class="code-head"><span>Terminal</span>
+        <button data-copy title="Copy code" aria-label="Copy Terminal"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>cc program.c -L/path/to/bismuth -Wl,--no-as-needed -lbismuth -Wl,--as-needed \
+  -llapack -lblas -o program</code></pre></div>
+<h2 id="check">Check which library answered</h2>
+<p>Ask the dynamic loader to report where a symbol was found. Each line names the library that asked and, after <code>to</code>, the library that answered.</p>
+<div class="listing"><div class="code-head"><span>Terminal</span>
+        <button data-copy title="Copy code" aria-label="Copy Terminal"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>LD_DEBUG=bindings LD_PRELOAD=/path/to/libbismuth.so ./your-program 2&gt;&amp;1 \
+  | grep &#x27;dgemm_&#x27;</code></pre></div>
+<p>If no line names <code>libbismuth.so</code> as the answering library, the program never reached Bismuth. The cases below are the usual reasons.</p>
+<h2 id="threads">Limit the threads</h2>
+<p>Bismuth uses every CPU the process may use. Set <code>BISMUTH_NUM_THREADS</code> to a positive whole number to use fewer. Without it, Bismuth follows <code>OMP_NUM_THREADS</code> when that is set. The value is read once, at the first parallel call.</p>
+<div class="listing"><div class="code-head"><span>Terminal</span>
+        <button data-copy title="Copy code" aria-label="Copy Terminal"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>BISMUTH_NUM_THREADS=8 LD_PRELOAD=/path/to/libbismuth.so ./your-program</code></pre></div>
+<p>The library you kept still has its own threads. Set its variable as well, such as <code>OPENBLAS_NUM_THREADS</code> or <code>MKL_NUM_THREADS</code>, so that the two pools together fit the machine. A program that already runs its own threads should give Bismuth one. The <a href="../../docs/performance/#threads">performance guide</a> shows how to bind the process to chosen CPUs.</p>
+<h2 id="limits">When it will not take effect</h2>
+<ul>
+<li><b>NumPy or SciPy installed with pip.</b> Those packages carry a private OpenBLAS whose symbols are renamed, for example <code>scipy_cblas_dgemm64_</code>. Their calls never look for <code>dgemm_</code>, so Bismuth is loaded and ignored.</li>
+<li><b>A caller built for 64-bit BLAS integers.</b> Bismuth reads every dimension as a C <code>int</code>. The ILP64 interface of Intel oneMKL, for example, passes 64-bit integers under the same names. Do not preload Bismuth there: nothing reports the mismatch.</li>
+<li><b>A statically linked BLAS.</b> The calls were resolved when the program was built. Relink the program with Bismuth in front.</li>
+</ul>
+<p>One difference remains when it does take effect. Reference BLAS reports an invalid option letter through <code>XERBLA</code>. Bismuth’s BLAS routines return without changing the output. Compare results on your own problem before you rely on the switch. <a href="../../docs/performance/">Measure the calls you use</a>, since the faster library depends on the operation and its size.</p>
+
+          <nav class="step-nav"><a href="../../docs/c/"><small>Previous</small>C and Fortran interfaces</a>
+          <a href="../../docs/lattice/"><small>Next</small>Lattice QCD <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+          <aside class="outline"><h3>On this page</h3><a href="#covers">What Bismuth takes over</a><a href="#preload">Try it without rebuilding</a><a href="#link">Or link it in front</a><a href="#check">Check which library answered</a><a href="#threads">Limit the threads</a><a href="#limits">When it will not take effect</a></aside></div></main>
+<footer><div class="wrap"><div><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a><p>Dense linear algebra for Rust.</p></div>
+<nav aria-label="Footer"><a href="../../docs/">Get started</a><a href="../../project/#contributing">Contributing</a><a href="https://github.com/oussama-lassiri/bismuth">Source <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a href="../../project/#version">Version ba18b34c</a></nav></div></footer>
+<dialog id="finder" aria-label="Search documentation"><div class="search-bar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg>
+<input id="query" type="search" autocomplete="off" aria-label="Search all guides, examples and APIs" placeholder="Search guides, examples and APIs">
+<button data-close aria-label="Close search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div>
+<div class="keys"><span>↑ ↓ Navigate</span><span>Enter Open</span><span>Esc Close</span></div></dialog>
+</body></html>
