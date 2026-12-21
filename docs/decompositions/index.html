@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-base="../../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Least squares, eigenvalues and SVD · Bismuth</title><meta name="description" content="Fit data by least squares, factor with QR and compute eigenvalues or singular values.">
+<meta property="og:title" content="Least squares, eigenvalues and SVD · Bismuth"><meta property="og:description" content="Fit data by least squares, factor with QR and compute eigenvalues or singular values.">
+<meta name="theme-color" content="#0b1019">
+<script src="../../assets/theme.js?v=2"></script>
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/machine.css"><link rel="stylesheet" href="../../assets/atlas.css">
+<script defer src="../../assets/index.js?v=2"></script><script defer src="../../assets/site.js?v=3"></script>
+<link rel="stylesheet" href="../../assets/guide.css"><link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../assets/notation.css">
+</head>
+<body class="docs"><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top"><div class="identity"><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a></div><nav id="nav" aria-label="Main"><a href="../../docs/" aria-current="page">Docs</a><a href="../../reference/" >API reference</a><a href="../../examples/" >Examples</a><a href="../../lab/" >Matrix Lab</a><a href="../../benchmarks/" >Benchmarks</a><a href="../../project/" >Project</a></nav>
+<button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg><span>Search docs</span><kbd>/</kbd></button>
+<button id="theme" aria-label="Dark theme" aria-pressed="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg></button>
+<a class="get-started" href="../../docs/">Get started <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="main"><div class="guide wrap"><aside class="guide-nav"><h3>Documentation</h3><a href="../../docs/" >Get started</a><a href="../../docs/operations/" >Find a function</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/decompositions/" aria-current="page">Least squares, eigenvalues and SVD</a><a href="../../docs/c/" >C and Fortran interfaces</a><a href="../../docs/switching/" >Switching from OpenBLAS or MKL</a><a href="../../docs/lattice/" >Lattice QCD</a><a href="../../docs/performance/" >Performance and accuracy</a><a href="../../docs/troubleshooting/" >Troubleshooting</a>
+          <div class="aside-meta">Source snapshot <code>90802a4f</code></div></aside>
+          <details class="guide-menu"><summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Documentation <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><a href="../../docs/" >Get started</a><a href="../../docs/operations/" >Find a function</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/decompositions/" aria-current="page">Least squares, eigenvalues and SVD</a><a href="../../docs/c/" >C and Fortran interfaces</a><a href="../../docs/switching/" >Switching from OpenBLAS or MKL</a><a href="../../docs/lattice/" >Lattice QCD</a><a href="../../docs/performance/" >Performance and accuracy</a><a href="../../docs/troubleshooting/" >Troubleshooting</a></details>
+          <article><h1>Least squares, eigenvalues and SVD</h1><p class="lead">Fit data by least squares, factor with QR and compute eigenvalues or singular values.</p><p>A factorization can answer questions that a linear solve cannot: the best fit to inconsistent data, the directions in which a matrix stretches, or its rank. These routines follow the names and conventions of LAPACK. Every matrix on this page is stored by column.</p>
+<p>Their results were compared with OpenBLAS. They have not been timed against it, so measure before you rely on their speed.</p>
+<h2 id="least-squares">Fit data by least squares</h2>
+<p>When a system has more equations than unknowns, <a href="../../reference/#orthogonal-dgels">dgels</a> finds the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> that minimizes <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x02016;</mo><mi>A</mi><mi>x</mi><mo>&#x02212;</mo><mi>b</mi><mo stretchy="true" fence="true" form="postfix">&#x02016;</mo></mrow><mn>2</mn></msub></mrow></math>.</span> The solution overwrites the leading entries of the right-hand side. The matrix must have full rank.</p>
+<div class="listing"><div class="code-head"><span>least_squares.rs</span><a download href="../../examples/files/least_squares.rs" aria-label="Download least_squares.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy least_squares.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::orthogonal::dgels;
+use bismuth::CTranspose::NoTrans;
+
+fn main() {
+    // Fit y = c0 + c1 x through (0, 1), (1, 2) and (2, 4).
+    // The first column holds ones and the second holds x.
+    let mut a = [1., 1., 1., 0., 1., 2.];
+    let mut y = [1., 2., 4.];
+    dgels(NoTrans, 3, 2, 1, &amp;mut a, 3, &amp;mut y, 3).unwrap();
+    let (c0, c1) = (y[0], y[1]);
+    assert!((c0 - 5. / 6.).abs() &lt; 1e-14 &amp;&amp; (c1 - 1.5).abs() &lt; 1e-14);
+    println!(&quot;intercept {c0:.4}, slope {c1:.4}&quot;);
+}</code></pre></div>
+<p>The program fits a line through three points. It prints an intercept of 0.8333 and a slope of 1.5000.</p>
+<h2 id="qr">Factor with QR or LQ</h2>
+<p><a href="../../reference/#orthogonal-dgeqrf">dgeqrf</a> writes <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math> into the upper triangle and keeps <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math> as Householder vectors below it. Call <a href="../../reference/#orthogonal-dorgqr">dorgqr</a> to turn those vectors into the columns of <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math>.</span> <a href="../../reference/#orthogonal-dgelqf">dgelqf</a> and <a href="../../reference/#orthogonal-dorglq">dorglq</a> do the same by rows. For a complex matrix the routines that form <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math> are <a href="../../reference/#orthogonal-zungqr">zungqr</a> and <a href="../../reference/#orthogonal-zunglq">zunglq</a>.</p>
+<h2 id="symmetric">Eigenvalues of a symmetric matrix</h2>
+<p>A real symmetric or complex Hermitian matrix has real eigenvalues. <a href="../../reference/#dsyev">dsyev</a> returns them in ascending order. On request it replaces the matrix with its eigenvectors, one per column.</p>
+<div class="listing"><div class="code-head"><span>eigen.rs</span><a download href="../../examples/files/eigen.rs" aria-label="Download eigen.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy eigen.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::{dsyev, Layout::ColMajor, Uplo::Lower};
+
+fn main() {
+    // The symmetric matrix [[2, 1], [1, 2]] has eigenvalues 1 and 3.
+    let mut a = [2., 1., 1., 2.];
+    let mut w = [0.; 2];
+    dsyev(ColMajor, Lower, true, 2, &amp;mut a, 2, &amp;mut w).unwrap();
+    assert!((w[0] - 1.).abs() &lt; 1e-14 &amp;&amp; (w[1] - 3.).abs() &lt; 1e-14);
+    // Column j of a now holds the unit eigenvector for w[j].
+    // Check A v = 3 v for the second one.
+    let (v0, v1) = (a[2], a[3]);
+    let residual = (2. * v0 + v1 - w[1] * v0).abs()
+        + (v0 + 2. * v1 - w[1] * v1).abs();
+    assert!(residual &lt; 1e-14);
+    println!(&quot;{:.4} {:.4}&quot;, w[0], w[1]);
+}</code></pre></div>
+<p>The program prints <code>1.0000 3.0000</code>.</p>
+<p>For the generalized problem <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>B</mi><mi>x</mi></mrow></math> with a positive definite <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math>,</span> use <a href="../../reference/#dsygv">dsygv</a> or <a href="../../reference/#zhegv">zhegv</a>.</p>
+<h2 id="general">Eigenvalues of a general matrix</h2>
+<p><a href="../../reference/#geev-dgeev">dgeev</a> accepts any square matrix. A real matrix can have complex eigenvalues, so the result holds their real and imaginary parts in two arrays. Ask for left or right eigenvectors only when you need them.</p>
+<h2 id="svd">Singular values</h2>
+<p><a href="../../reference/#svd-dgesvd">dgesvd</a> factors any matrix as <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>U</mi><mi>&#x003A3;</mi><msup><mi>V</mi><mi>&#x02020;</mi></msup></mrow></math> and returns the singular values in descending order. The number of values above your tolerance is the numerical rank. The thin option keeps only the leading columns of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math> and rows of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>V</mi><mi>&#x02020;</mi></msup></mrow></math> that the singular values use.</p>
+<div class="listing"><div class="code-head"><span>svd.rs</span><a download href="../../examples/files/svd.rs" aria-label="Download svd.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy svd.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::svd::{dgesvd, SvdVectors::Thin};
+
+fn main() {
+    // A 3 by 2 matrix stored by column.
+    // Its columns are orthogonal and have lengths 3 and 1.
+    let a = [1., 2., 2., 2. / 3., -2. / 3., 1. / 3.];
+    let svd = dgesvd(3, 2, &amp;a, 3, Thin, Thin).unwrap();
+    let s = &amp;svd.values;
+    assert!((s[0] - 3.).abs() &lt; 1e-14 &amp;&amp; (s[1] - 1.).abs() &lt; 1e-14);
+    // Rebuild every entry from U, the singular values and V transposed.
+    for j in 0..2 {
+        for i in 0..3 {
+            let entry: f64 = (0..2)
+                .map(|k| svd.u[i + 3 * k] * s[k] * svd.vh[k + 2 * j])
+                .sum();
+            assert!((entry - a[i + 3 * j]).abs() &lt; 1e-14);
+        }
+    }
+    println!(&quot;{:.4} {:.4}&quot;, s[0], s[1]);
+}</code></pre></div>
+<p>The program prints <code>3.0000 1.0000</code>.</p>
+<h2 id="c">The same routines from C</h2>
+<p>The shared library exports these routines under their LAPACK names, such as <code>dgesvd_</code> and <code>dsyev_</code>, and as LAPACKE functions, such as <code>LAPACKE_dgesvd</code>. See <a href="../../docs/c/#coverage">what the C library covers</a>.</p>
+
+          <nav class="step-nav"><a href="../../docs/solves/"><small>Previous</small>Linear systems</a>
+          <a href="../../docs/c/"><small>Next</small>C and Fortran interfaces <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+          <aside class="outline"><h3>On this page</h3><a href="#least-squares">Fit data by least squares</a><a href="#qr">Factor with QR or LQ</a><a href="#symmetric">Eigenvalues of a symmetric matrix</a><a href="#general">Eigenvalues of a general matrix</a><a href="#svd">Singular values</a><a href="#c">The same routines from C</a></aside></div></main>
+<footer><div class="wrap"><div><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a><p>Dense linear algebra for Rust.</p></div>
+<nav aria-label="Footer"><a href="../../docs/">Get started</a><a href="../../project/#contributing">Contributing</a><a href="https://github.com/oussama-lassiri/bismuth">Source <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a href="../../project/#version">Version 90802a4f</a></nav></div></footer>
+<dialog id="finder" aria-label="Search documentation"><div class="search-bar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg>
+<input id="query" type="search" autocomplete="off" aria-label="Search all guides, examples and APIs" placeholder="Search guides, examples and APIs">
+<button data-close aria-label="Close search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div>
+<div class="keys"><span>↑ ↓ Navigate</span><span>Enter Open</span><span>Esc Close</span></div></dialog>
+</body></html>
