@@ -89,6 +89,57 @@
   display: none
 }
 
+.race-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 21px;
+  padding: 11px 3px;
+  pointer-events: auto;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -.03em;
+  text-decoration: underline 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  text-underline-offset: 6px
+}
+
+/* The link belongs to the film. The surface view keeps its space for the drawing. */
+.atlas:not(.cinematic) .race-note {
+  display: none
+}
+
+.race-note:hover {
+  color: var(--blue);
+  text-decoration-color: currentColor
+}
+
+.race-note .ic {
+  width: 15px;
+  height: 15px
+}
+
+.race-note span+span {
+  display: none
+}
+
+/* Phones: a short label beside the button, so the link adds no height above the film's figure. */
+@media(max-width:739px) {
+  .race-note {
+    margin-left: 14px;
+    font-size: 14px
+  }
+
+  .race-note span:first-child {
+    display: none
+  }
+
+  .race-note span+span {
+    display: inline
+  }
+}
+
 #cinema,
 #reel,
 #reel img,

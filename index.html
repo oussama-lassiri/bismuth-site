@@ -80,6 +80,7 @@
       <p>High-performance linear algebra in Rust. <br>Dense matrices, verified solvers and lattice QCD.</p>
       <a class="start-now" href="./docs/">Get started <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <button id="back-film"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg> Back to film</button>
+      <a class="race-note" href="./benchmarks/lattice/"><span>Races against QUDA and openQCD</span><span>Lattice QCD races</span> <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
     </div>
     <div class="wrap walkthrough" hidden>
       <button id="leave-tour"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg> Explore surface</button>
@@ -226,6 +227,13 @@ int main(void) {
 }</code></pre></div>
             <div class="ex-result"><span>The product is <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mn>58</mn></mtd><mtd><mn>64</mn></mtd></mtr><mtr><mtd><mn>139</mn></mtd><mtd><mn>154</mn></mtd></mtr></mtable><mo>&#x0005D;</mo></mrow></math>.</span></span><a href="./docs/c/">Read the guide <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
         </div></div>
+    </section>
+<section class="home-races wrap" aria-labelledby="races-title">
+      <div><h2 id="races-title">Lattice QCD races</h2>
+      <p>On 20 December 2026 a research solver in Bismuth and its CPU counterpart were timed on a cluster against QUDA and openQCD, on gauge fields we generated. Neither is merged into the library.</p>
+      <a class="text-link" href="./benchmarks/lattice/">See the races <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <dl><div><dt>34%</dt><dd><b>of QUDA’s time</b>One NVIDIA A100 and a checked batch of 800 solves, against the fastest QUDA setting we screened.</dd></div>
+      <div><dt>44–51%</dt><dd><b>of openQCD’s time</b>One 64-core node and 32 solves with setup, against the fastest openQCD setting in each job.</dd></div></dl>
     </section>
 <dialog id="math-sheet" aria-labelledby="math-title">
   <div class="sheet-bar"><strong id="math-title">How Bismuth drew this surface</strong><button aria-label="Close" id="close-math"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>

@@ -1525,6 +1525,90 @@ thead th {
   padding-block: clamp(68px, 7.2vw, 126px)
 }
 
+.home-races {
+  display: grid;
+  grid-template-columns: 1fr 1.56fr;
+  max-width: 1330px;
+  gap: 7.7vw;
+  padding-block: clamp(60px, 6.2vw, 108px) clamp(68px, 7.2vw, 126px);
+  border-top: 1px solid var(--stroke)
+}
+
+.home-races h2 {
+  font: 465 clamp(40px, 3.7vw, 66px)/1.04 Newsreader, serif;
+  letter-spacing: -.055em
+}
+
+.home-races p {
+  max-width: 40ch;
+  margin: 17px 0 28px;
+  font-size: 18px;
+  line-height: 1.52;
+  letter-spacing: -.023em;
+  color: var(--dim)
+}
+
+.home-races dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px clamp(26px, 3.4vw, 56px);
+  align-content: start;
+  margin: 6px 0 0
+}
+
+.home-races dl div {
+  padding-top: 20px;
+  border-top: 1px solid var(--stroke)
+}
+
+.home-races dt {
+  font: 465 clamp(52px, 5.3vw, 92px)/1 Newsreader, serif;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -.05em;
+  white-space: nowrap;
+  color: var(--text)
+}
+
+.home-races dd {
+  max-width: 34ch;
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -.012em;
+  color: var(--dim)
+}
+
+.home-races dd b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.023em;
+  color: var(--text)
+}
+
+@media(max-width:949px) {
+  .home-races {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 710px;
+    padding-block: 48px 56px
+  }
+
+  .home-races p {
+    max-width: 54ch;
+    margin: 10px 0 20px;
+    font-size: 16px
+  }
+}
+
+@media(max-width:520px) {
+  .home-races dl {
+    grid-template-columns: 1fr;
+    gap: 26px
+  }
+}
+
 .task-nav {
   border-top: 1px solid var(--stroke);
   margin-bottom: 26px
