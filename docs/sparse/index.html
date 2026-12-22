@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-base="../../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparse systems · Bismuth</title><meta name="description" content="Solve systems whose matrix is mostly zeros, or is never stored at all, and check the result.">
+<meta property="og:title" content="Sparse systems · Bismuth"><meta property="og:description" content="Solve systems whose matrix is mostly zeros, or is never stored at all, and check the result.">
+<meta name="theme-color" content="#0b1019">
+<script src="../../assets/theme.js?v=2"></script>
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/machine.css"><link rel="stylesheet" href="../../assets/atlas.css">
+<script defer src="../../assets/index.js?v=2"></script><script defer src="../../assets/site.js?v=3"></script>
+<link rel="stylesheet" href="../../assets/guide.css"><link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../assets/notation.css">
+</head>
+<body class="docs"><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top"><div class="identity"><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a></div><nav id="nav" aria-label="Main"><a href="../../docs/" aria-current="page">Docs</a><a href="../../reference/" >API reference</a><a href="../../examples/" >Examples</a><a href="../../lab/" >Matrix Lab</a><a href="../../benchmarks/" >Benchmarks</a><a href="../../project/" >Project</a></nav>
+<button id="search" aria-label="Search documentation" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg><span>Search docs</span><kbd>/</kbd></button>
+<button id="theme" aria-label="Dark theme" aria-pressed="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg></button>
+<a class="get-started" href="../../docs/">Get started <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="main"><div class="guide wrap"><aside class="guide-nav"><h3>Documentation</h3><a href="../../docs/" >Get started</a><a href="../../docs/operations/" >Find a function</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/sparse/" aria-current="page">Sparse systems</a><a href="../../docs/decompositions/" >Least squares, eigenvalues and SVD</a><a href="../../docs/c/" >C and Fortran interfaces</a><a href="../../docs/switching/" >Switching from OpenBLAS or MKL</a><a href="../../docs/lattice/" >Lattice QCD</a><a href="../../docs/performance/" >Performance and accuracy</a><a href="../../docs/troubleshooting/" >Troubleshooting</a>
+          <div class="aside-meta">Source snapshot <code>a3224495</code></div></aside>
+          <details class="guide-menu"><summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Documentation <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary><a href="../../docs/" >Get started</a><a href="../../docs/operations/" >Find a function</a><a href="../../docs/layout/" >Matrices and memory</a><a href="../../docs/products/" >Matrix multiplication</a><a href="../../docs/solves/" >Linear systems</a><a href="../../docs/sparse/" aria-current="page">Sparse systems</a><a href="../../docs/decompositions/" >Least squares, eigenvalues and SVD</a><a href="../../docs/c/" >C and Fortran interfaces</a><a href="../../docs/switching/" >Switching from OpenBLAS or MKL</a><a href="../../docs/lattice/" >Lattice QCD</a><a href="../../docs/performance/" >Performance and accuracy</a><a href="../../docs/troubleshooting/" >Troubleshooting</a></details>
+          <article><h1>Sparse systems</h1><p class="lead">Solve systems whose matrix is mostly zeros, or is never stored at all, and check the result.</p><h2 id="when">When most entries are zero</h2>
+<p>Grids, networks and finite element models give matrices with only a few nonzero entries per row. Storing just those entries lets you solve systems with millions of unknowns, where the dense matrix would not fit in memory. For small matrices with few zeros, use the <a href="../../docs/solves/">dense solvers</a>. For entries close to the diagonal, use the <a href="../../docs/solves/#band">band solvers</a>.</p>
+<h2 id="solve">Solve a system</h2>
+<p>Build a <a href="../../reference/#sparse-Csr">Csr</a> matrix from its nonzero entries in any order, then call <a href="../../reference/#sparse-Csr-solve">solve</a>.</p>
+<div class="listing"><div class="code-head"><span>sparse.rs</span><a download href="../../examples/files/sparse.rs" aria-label="Download sparse.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy sparse.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::{iterative::Settings, sparse::Csr};
+
+fn main() {
+    // Steady heat flow on a 300 by 300 plate with cold edges.
+    // Every cell receives one unit of heat.
+    let side = 300;
+    let n = side * side;
+    let mut entries = Vec::new();
+    for row in 0..side {
+        for col in 0..side {
+            let i = row * side + col;
+            entries.push((i, i, 4.0));
+            if row &gt; 0 { entries.push((i, i - side, -1.0)) }
+            if row + 1 &lt; side { entries.push((i, i + side, -1.0)) }
+            if col &gt; 0 { entries.push((i, i - 1, -1.0)) }
+            if col + 1 &lt; side { entries.push((i, i + 1, -1.0)) }
+        }
+    }
+    let a = Csr::from_entries(n, n, &amp;entries).unwrap();
+    let (x, report, method) = a.solve(1, &amp;vec![1.0; n], &amp;Settings::default());
+    assert!(report.converged &amp;&amp; report.residuals[0] &lt;= 1e-10);
+
+    // The plate is symmetric, so opposite corners have the same temperature.
+    assert!((x[0] / x[n - 1] - 1.0).abs() &lt; 1e-6);
+    println!(&quot;{method:?}, {} steps&quot;, report.steps);
+    println!(&quot;residual {:.1e}&quot;, report.residuals[0]);
+}</code></pre></div>
+<p>There is nothing to tune. Symmetric matrices with a positive diagonal start with conjugate gradients, all others with BiCGStab. If the first cheap steps are too slow, the solver builds a multigrid preconditioner from the matrix. Up to 4096 unknowns it can also fall back to a dense LU factorization.</p>
+<p>Most steps run in single precision. The residual <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x02016;</mo><mi>b</mi><mo>&#x02212;</mo><mi>A</mi><mi>x</mi><mo stretchy="true" fence="true" form="postfix">&#x02016;</mo></mrow><mn>2</mn></msub><mo>&#x0002F;</mo><msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x02016;</mo><mi>b</mi><mo stretchy="true" fence="true" form="postfix">&#x02016;</mo></mrow><mn>2</mn></msub></mrow></math> is always measured in double precision on the numbers you get back. The default tolerance is <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>10</mn></mrow></msup></mrow></math>.</span> Change it, or the largest number of steps, in <a href="../../reference/#iterative-Settings">Settings</a>.</p>
+<aside class="note"><b>Check <code>converged</code>.</b> A hard system can miss the tolerance. The solver then returns its best result and says so in the <a href="../../reference/#iterative-Report">report</a>.</aside>
+<p>Pass several right-hand sides one after the other in <code>b</code>. Results are bit-identical for every number of threads. For complex numbers, build the matrix with <a href="../../reference/#sparse-Csr-from_complex_entries">from_complex_entries</a>. The call stays the same.</p>
+<h2 id="products">Multiply by a sparse matrix</h2>
+<p><a href="../../reference/#sparse-Csr-mul">mul</a> computes <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi><mo>&#x0003D;</mo><mi>A</mi><mi>X</mi></mrow></math> for one or more vectors. The vectors lie side by side, so entry <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> of vector <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi></mrow></math> out of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> is <code>x[i * k + l]</code>. For many products with single vectors, call <a href="../../reference/#sparse-Csr-prepare">prepare</a> once and multiply with the result. It is faster and gives the same bits.</p>
+<h2 id="matrix-free">Solve without storing the matrix</h2>
+<p>If a function can compute <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi></mrow></math>,</span> you do not need a matrix. The solver asks for a range of rows at a time and runs the calls on all threads.</p>
+<div class="listing"><div class="code-head"><span>matrix_free.rs</span><a download href="../../examples/files/matrix_free.rs" aria-label="Download matrix_free.rs" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy matrix_free.rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>use bismuth::iterative::{cg, Precond, Settings};
+use std::ops::Range;
+
+fn main() {
+    // Heat flow along a rod of 1000 cells with cold ends.
+    let n = 1000;
+    let rod = |rows: Range&lt;usize&gt;, k: usize, x: &amp;[f64], y: &amp;mut [f64]| {
+        for (i, y) in rows.zip(y.chunks_exact_mut(k)) {
+            for l in 0..k {
+                let left = if i &gt; 0 { x[(i - 1) * k + l] } else { 0.0 };
+                let right = if i + 1 &lt; n { x[(i + 1) * k + l] } else { 0.0 };
+                y[l] = 2.0 * x[i * k + l] - left - right;
+            }
+        }
+    };
+    let b = vec![1.0; 3 * n]; // three right-hand sides, one after the other
+    let (x, report) = cg(n, 3, &amp;rod, Precond::None, &amp;b, &amp;Settings::default());
+    assert!(report.converged);
+    assert!((x[0] - 500.0).abs() &lt; 1e-3);
+    println!(&quot;{} steps, x[0] = {:.3}&quot;, report.steps, x[0]);
+}</code></pre></div>
+<p><a href="../../reference/#iterative-cg">cg</a> needs a symmetric positive definite operator. <a href="../../reference/#iterative-bicgstab">bicgstab</a> accepts any square operator. Both have complex forms. To need fewer steps with <code>cg</code>, pass an approximate inverse as a <a href="../../reference/#iterative-Precond">preconditioner</a>.</p>
+<h2 id="c">Call it from C</h2>
+<p>The <a href="../../docs/c/">shared library</a> solves real and complex systems from the three usual arrays. Indices may start at 0 or 1, so index arrays from Fortran work unchanged.</p>
+<div class="listing"><div class="code-head"><span>sparse.c</span><a download href="../../examples/files/sparse.c" aria-label="Download sparse.c" title="Download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg></a>
+        <button data-copy title="Copy code" aria-label="Copy sparse.c"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>#include &lt;bismuth.h&gt;
+#include &lt;math.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    /* Rows [4 -1 0], [-1 4 -1] and [0 -1 4], without the zeros. */
+    const bismuth_int start[] = {0, 2, 5, 7};
+    const bismuth_int col[] = {0, 1, 0, 1, 2, 1, 2};
+    const double val[] = {4, -1, -1, 4, -1, -1, 4};
+    const double b[] = {2, 4, 10};
+    double x[3], worst;
+    bismuth_int steps;
+    int info = bismuth_dsparse_solve(3, 1, start, col, val, b, 3, x, 3,
+                                     1e-10, 1000, &amp;steps, &amp;worst);
+    if (info != 0)
+        return 1;
+    for (int i = 0; i &lt; 3; i++)
+        if (fabs(x[i] - (i + 1)) &gt; 1e-8)
+            return 1;
+    printf(&quot;%.3f %.3f %.3f\n&quot;, x[0], x[1], x[2]);
+    return 0;
+}</code></pre></div>
+<p>A return value of 0 means that every column met the tolerance, and 1 means that at least one did not. A negative value gives the position of an invalid argument.</p>
+<h2 id="speed">How fast it is</h2>
+<p>We timed one call of <code>solve</code> with default settings on twelve matrices from real applications, against the multigrid library AMGCL and the direct solver PARDISO from Intel oneMKL. The times run from the assembled matrix to the solution, in seconds. Lower is better.</p>
+<div class="table-wrap"><table class="timings"><thead><tr><th>Matrix</th><th scope="col">Bismuth</th><th scope="col">AMGCL</th><th scope="col">PARDISO</th><th scope="col">Million unknowns</th></tr></thead><tbody><tr><th scope="row">Landscape model<code>ecology2</code></th><td class=best>0.23</td><td>0.24</td><td>0.75</td><td>1.00</td></tr><tr><th scope="row">Diffusion<code>parabolic_fem</code></th><td class=best>0.15</td><td>0.18</td><td>0.75</td><td>0.53</td></tr><tr><th scope="row">Electromagnetics<code>tmt_sym</code></th><td>0.52</td><td class=best>0.43</td><td>0.91</td><td>0.73</td></tr><tr><th scope="row">Electromagnetics, nonsymmetric<code>tmt_unsym</code></th><td class=best>0.58</td><td>0.74</td><td>1.09</td><td>0.92</td></tr><tr><th scope="row">Atmosphere model<code>atmosmodd</code></th><td>0.49</td><td class=best>0.43</td><td>78.85</td><td>1.27</td></tr><tr><th scope="row">Atmosphere model, second case<code>atmosmodj</code></th><td>0.48</td><td class=best>0.44</td><td>72.52</td><td>1.27</td></tr><tr><th scope="row">Circuit<code>G2_circuit</code></th><td class=best>0.066</td><td>0.10</td><td>0.12</td><td>0.15</td></tr><tr><th scope="row">Large circuit<code>G3_circuit</code></th><td class=best>0.59</td><td>0.86</td><td>1.83</td><td>1.59</td></tr><tr><th scope="row">3D structure<code>apache2</code></th><td class=best>0.35</td><td>0.49</td><td>1.64</td><td>0.72</td></tr><tr><th scope="row">Heat flow<code>thermal2</code></th><td class=best>0.70</td><td>0.97</td><td>1.58</td><td>1.23</td></tr><tr><th scope="row">Heat flow, nonsymmetric<code>FEM_3D_thermal2</code></th><td class=best>0.053</td><td>0.81</td><td>0.52</td><td>0.15</td></tr><tr><th scope="row">Sheet metal<code>af_shell7</code></th><td>13.56</td><td>not solved</td><td class=best>1.01</td><td>0.50</td></tr></tbody></table></div>
+<p>Bismuth is fastest on 8 of the 12. AMGCL is 10% to 21% faster on three. The sheet metal model is the weak spot: its thin shells need a direct solver, which Bismuth does not have for sparse matrices. PARDISO also gains ground when many right-hand sides arrive one after another, because it can reuse its factors.</p>
+<p>Measured on 22 December 2026 on eight performance cores of an Intel Core i9-14900KF with other work running on the machine, so differences below about 20% can be noise. Bismuth and AMGCL had to reach a relative residual of <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>10</mn></mrow></msup></mrow></math>.</span> AMGCL shows the fastest of four configurations, and “not solved” means that none got there within 1000 steps and a minute. Four of the matrices were used while the solver was developed. The <a href="https://github.com/oussama-lassiri/bismuth/tree/a3224495df4772e3220f4935d6e9a4483fc77465/comparisons/sparse">comparison in the repository</a> names them and has the programs, versions and the full log.</p>
+
+          <nav class="step-nav"><a href="../../docs/solves/"><small>Previous</small>Linear systems</a>
+          <a href="../../docs/decompositions/"><small>Next</small>Least squares, eigenvalues and SVD <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+          <aside class="outline"><h3>On this page</h3><a href="#when">When most entries are zero</a><a href="#solve">Solve a system</a><a href="#products">Multiply by a sparse matrix</a><a href="#matrix-free">Solve without storing the matrix</a><a href="#c">Call it from C</a><a href="#speed">How fast it is</a></aside></div></main>
+<footer><div class="wrap"><div><a class="brand" aria-label="Bismuth home" href="../../"><img src="../../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a><p>Dense and sparse linear algebra for Rust.</p></div>
+<nav aria-label="Footer"><a href="../../docs/">Get started</a><a href="../../project/#contributing">Contributing</a><a href="https://github.com/oussama-lassiri/bismuth">Source <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a href="../../project/#version">Version a3224495</a></nav></div></footer>
+<dialog id="finder" aria-label="Search documentation"><div class="search-bar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg>
+<input id="query" type="search" autocomplete="off" aria-label="Search all guides, examples and APIs" placeholder="Search guides, examples and APIs">
+<button data-close aria-label="Close search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div>
+<div class="keys"><span>↑ ↓ Navigate</span><span>Enter Open</span><span>Esc Close</span></div></dialog>
+</body></html>
