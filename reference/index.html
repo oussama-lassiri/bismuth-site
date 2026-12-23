@@ -254,13 +254,13 @@
                     <div class="task-info" hidden><a href="../docs/operations/#lattice">Solve a lattice system with Wilson–Clover<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                     <a data-lang="Rust" href="../examples/#dirac-rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-2 18"/></svg> dirac.rs<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><p>Create the geometry and gauge field, build <span class="math-phrase"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math>,</span> then solve <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math> for a point source. Check the full residual before using the field.</p></div></details><details class="ref-set" data-parent="lattice" data-task="many"
                     data-intent="Solve for multiple sources lattice qcd dirac solver batch mrhs multi rhs propagators" data-primary="2">
-                    <summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>Multiple sources<span>18</span></summary>
-                    <div class="call-list"><a href="#dirac-solver-solve_mrhs_bicgstab" title="dirac::solver::solve_mrhs_bicgstab" data-kind="Rust"><code>solve_mrhs_bicgstab</code><small>Rust</small></a><a href="#dirac-solver-true_rel_residual" title="dirac::solver::true_rel_residual" data-kind="Rust"><code>true_rel_residual</code><small>Rust</small></a><a href="#dirac-solver-SolveStats" title="dirac::solver::SolveStats" data-kind="Rust"><code>SolveStats</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver" title="dirac::mrhs::shared::Solver" data-kind="Rust"><code>Solver</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Config" title="dirac::mrhs::shared::Config" data-kind="Rust"><code>Config</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Report" title="dirac::mrhs::shared::Report" data-kind="Rust"><code>Report</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Profile" title="dirac::mrhs::shared::Profile" data-kind="Rust"><code>Profile</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-new" title="dirac::mrhs::shared::Solver::new" data-kind="Rust"><code>Solver::new</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-solve" title="dirac::mrhs::shared::Solver::solve" data-kind="Rust"><code>Solver::solve</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-perambulator_slice" title="dirac::mrhs::shared::Solver::perambulator_slice" data-kind="Rust"><code>Solver::perambulator_slice</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-reset" title="dirac::mrhs::shared::Solver::reset" data-kind="Rust"><code>Solver::reset</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-set_window" title="dirac::mrhs::shared::Solver::set_window" data-kind="Rust"><code>Solver::set_window</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-enable_two_grid" title="dirac::mrhs::shared::Solver::enable_two_grid" data-kind="Rust"><code>Solver::enable_two_grid</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-enable_adaptive_grid" title="dirac::mrhs::shared::Solver::enable_adaptive_grid" data-kind="Rust"><code>Solver::enable_adaptive_grid</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-enable_grid_schur" title="dirac::mrhs::shared::Solver::enable_grid_schur" data-kind="Rust"><code>Solver::enable_grid_schur</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-enable_fused_exchange" title="dirac::mrhs::shared::Solver::enable_fused_exchange" data-kind="Rust"><code>Solver::enable_fused_exchange</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-set_grid_restart_only" title="dirac::mrhs::shared::Solver::set_grid_restart_only" data-kind="Rust"><code>Solver::set_grid_restart_only</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-set_grid_diagnostics" title="dirac::mrhs::shared::Solver::set_grid_diagnostics" data-kind="Rust"><code>Solver::set_grid_diagnostics</code><small>Rust</small></a></div>
+                    <summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>Multiple sources<span>20</span></summary>
+                    <div class="call-list"><a href="#dirac-solver-solve_mrhs_bicgstab" title="dirac::solver::solve_mrhs_bicgstab" data-kind="Rust"><code>solve_mrhs_bicgstab</code><small>Rust</small></a><a href="#dirac-solver-true_rel_residual" title="dirac::solver::true_rel_residual" data-kind="Rust"><code>true_rel_residual</code><small>Rust</small></a><a href="#dirac-solver-solve_mrhs_fast" title="dirac::solver::solve_mrhs_fast" data-kind="Rust"><code>solve_mrhs_fast</code><small>Rust</small></a><a href="#dirac-solver-SolveStats" title="dirac::solver::SolveStats" data-kind="Rust"><code>SolveStats</code><small>Rust</small></a><a href="#dirac-solver-FastStats" title="dirac::solver::FastStats" data-kind="Rust"><code>FastStats</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver" title="dirac::mrhs::shared::Solver" data-kind="Rust"><code>Solver</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Config" title="dirac::mrhs::shared::Config" data-kind="Rust"><code>Config</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Report" title="dirac::mrhs::shared::Report" data-kind="Rust"><code>Report</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Profile" title="dirac::mrhs::shared::Profile" data-kind="Rust"><code>Profile</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-new" title="dirac::mrhs::shared::Solver::new" data-kind="Rust"><code>Solver::new</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-solve" title="dirac::mrhs::shared::Solver::solve" data-kind="Rust"><code>Solver::solve</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-perambulator_slice" title="dirac::mrhs::shared::Solver::perambulator_slice" data-kind="Rust"><code>Solver::perambulator_slice</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-reset" title="dirac::mrhs::shared::Solver::reset" data-kind="Rust"><code>Solver::reset</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-set_window" title="dirac::mrhs::shared::Solver::set_window" data-kind="Rust"><code>Solver::set_window</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-enable_two_grid" title="dirac::mrhs::shared::Solver::enable_two_grid" data-kind="Rust"><code>Solver::enable_two_grid</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-enable_adaptive_grid" title="dirac::mrhs::shared::Solver::enable_adaptive_grid" data-kind="Rust"><code>Solver::enable_adaptive_grid</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-enable_grid_schur" title="dirac::mrhs::shared::Solver::enable_grid_schur" data-kind="Rust"><code>Solver::enable_grid_schur</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-enable_fused_exchange" title="dirac::mrhs::shared::Solver::enable_fused_exchange" data-kind="Rust"><code>Solver::enable_fused_exchange</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-set_grid_restart_only" title="dirac::mrhs::shared::Solver::set_grid_restart_only" data-kind="Rust"><code>Solver::set_grid_restart_only</code><small>Rust</small></a><a href="#dirac-mrhs-shared-Solver-set_grid_diagnostics" title="dirac::mrhs::shared::Solver::set_grid_diagnostics" data-kind="Rust"><code>Solver::set_grid_diagnostics</code><small>Rust</small></a></div>
                     <div class="task-info" hidden><a href="../docs/operations/#many">Solve for multiple sources<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                     <a data-lang="Rust" href="../examples/#sources-rs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-2 18"/></svg> sources.rs<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><p>Reuse one operator for a batch. Check the worst reported residual and reapply <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> to each solution.</p></div></details><details class="ref-set" data-parent="lattice" data-task="cpu-handle"
                     data-intent="Solve on the CPU from C lattice qcd dirac solve c fortran ffi handle capi" data-primary="3">
-                    <summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>CPU solver from C<span>3</span></summary>
-                    <div class="call-list"><a href="#bismuth_dirac_setup" title="bismuth_dirac_setup" data-kind="C"><code>bismuth_dirac_setup</code><small>C</small></a><a href="#bismuth_dirac_solve_mrhs" title="bismuth_dirac_solve_mrhs" data-kind="C"><code>bismuth_dirac_solve_mrhs</code><small>C</small></a><a href="#bismuth_dirac_destroy" title="bismuth_dirac_destroy" data-kind="C"><code>bismuth_dirac_destroy</code><small>C</small></a></div>
+                    <summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>CPU solver from C<span>4</span></summary>
+                    <div class="call-list"><a href="#bismuth_dirac_setup" title="bismuth_dirac_setup" data-kind="C"><code>bismuth_dirac_setup</code><small>C</small></a><a href="#bismuth_dirac_solve_mrhs" title="bismuth_dirac_solve_mrhs" data-kind="C"><code>bismuth_dirac_solve_mrhs</code><small>C</small></a><a href="#bismuth_dirac_destroy" title="bismuth_dirac_destroy" data-kind="C"><code>bismuth_dirac_destroy</code><small>C</small></a><a href="#bismuth_dirac_solve_mrhs_fast" title="bismuth_dirac_solve_mrhs_fast" data-kind="C"><code>bismuth_dirac_solve_mrhs_fast</code><small>C</small></a></div>
                     <div class="task-info" hidden><a href="../docs/operations/#cpu-handle">Solve on the CPU from C<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                     <a data-lang="C" href="../examples/#lattice-c"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-2 18"/></svg> lattice.c<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><p>Use lexicographic host arrays with 24 doubles per site. Keep the handle across calls, then release it once.</p></div></details><details class="ref-set" data-parent="fields" data-task="configuration"
                     data-intent="Load a gauge configuration lattice qcd openqcd file gauge read import export archive open boundaries" data-primary="2">
@@ -319,8 +319,8 @@
                     <div class="task-info" hidden><a href="../docs/operations/#simd">Apply packed hopping or Schur kernels<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                     <p>Prefer the DiracOp methods for packed fields. Raw SIMD routines require the caller to uphold the pointer and CPU-feature contracts.</p></div></details><details class="ref-set" data-parent="cuda" data-task="gpu"
                     data-intent="Solve a Dirac system on the GPU lattice gpu cuda wilson clover solve full schur nvidia" data-primary="3">
-                    <summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>Dirac solver<span>7</span></summary>
-                    <div class="call-list"><a href="#dirac_gpu_create" title="dirac_gpu_create" data-kind="CUDA"><code>dirac_gpu_create</code><small>CUDA</small></a><a href="#dirac_gpu_solve_full_f64" title="dirac_gpu_solve_full_f64" data-kind="CUDA"><code>dirac_gpu_solve_full_f64</code><small>CUDA</small></a><a href="#dirac_gpu_destroy" title="dirac_gpu_destroy" data-kind="CUDA"><code>dirac_gpu_destroy</code><small>CUDA</small></a><a href="#dirac_gpu_solve_schur_f64" title="dirac_gpu_solve_schur_f64" data-kind="CUDA"><code>dirac_gpu_solve_schur_f64</code><small>CUDA</small></a><a href="#dirac_gpu_solve_stream_f64" title="dirac_gpu_solve_stream_f64" data-kind="CUDA"><code>dirac_gpu_solve_stream_f64</code><small>CUDA</small></a><a href="#dirac_gpu_bench_schur" title="dirac_gpu_bench_schur" data-kind="CUDA"><code>dirac_gpu_bench_schur</code><small>CUDA</small></a><a href="#dirac_gpu_release_workspace" title="dirac_gpu_release_workspace" data-kind="CUDA"><code>dirac_gpu_release_workspace</code><small>CUDA</small></a></div>
+                    <summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>Dirac solver<span>8</span></summary>
+                    <div class="call-list"><a href="#dirac_gpu_create" title="dirac_gpu_create" data-kind="CUDA"><code>dirac_gpu_create</code><small>CUDA</small></a><a href="#dirac_gpu_solve_full_f64" title="dirac_gpu_solve_full_f64" data-kind="CUDA"><code>dirac_gpu_solve_full_f64</code><small>CUDA</small></a><a href="#dirac_gpu_destroy" title="dirac_gpu_destroy" data-kind="CUDA"><code>dirac_gpu_destroy</code><small>CUDA</small></a><a href="#dirac_gpu_solve_duet_f64" title="dirac_gpu_solve_duet_f64" data-kind="CUDA"><code>dirac_gpu_solve_duet_f64</code><small>CUDA</small></a><a href="#dirac_gpu_solve_schur_f64" title="dirac_gpu_solve_schur_f64" data-kind="CUDA"><code>dirac_gpu_solve_schur_f64</code><small>CUDA</small></a><a href="#dirac_gpu_solve_stream_f64" title="dirac_gpu_solve_stream_f64" data-kind="CUDA"><code>dirac_gpu_solve_stream_f64</code><small>CUDA</small></a><a href="#dirac_gpu_bench_schur" title="dirac_gpu_bench_schur" data-kind="CUDA"><code>dirac_gpu_bench_schur</code><small>CUDA</small></a><a href="#dirac_gpu_release_workspace" title="dirac_gpu_release_workspace" data-kind="CUDA"><code>dirac_gpu_release_workspace</code><small>CUDA</small></a></div>
                     <div class="task-info" hidden><a href="../docs/operations/#gpu">Solve a Dirac system on the GPU<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                     <p>Use the device library with packed operator data and separate even and odd inputs. A CPU Dirac handle cannot be reused here.</p></div></details><details class="ref-set" data-parent="cuda" data-task="gpu-mg"
                     data-intent="Use GPU multigrid lattice cuda dirac gpu schur preconditioned vcycle" data-primary="3">
@@ -4508,7 +4508,6 @@ where
     pub bvol: usize,
     pub nvec: usize,
     pub nc: usize,
-    pub blk_sites: Vec&lt;Vec&lt;usize&gt;&gt;,
     pub blk_of_id: Vec&lt;usize&gt;,
     pub loc_of_id: Vec&lt;usize&gt;,
     pub blk_color: Vec&lt;u8&gt;,
@@ -4517,6 +4516,7 @@ where
     pub p_basis: Vec&lt;Vec&lt;Vec&lt;Spinor&gt;&gt;&gt;,
     pub dc_f32: Vec&lt;Vec&lt;Vec&lt;[f32; 2]&gt;&gt;&gt;,
     pub dc_f64: Vec&lt;Vec&lt;Vec&lt;C64&gt;&gt;&gt;,
+    /* private fields */
 }</code></pre></div>
           <div class="api-tasks"><a href="../docs/operations/#multigrid">Precondition a Dirac solve</a></div>
           </div></details><details class="api-entry" id="dirac-mg-TwoGridMg-apply_coarse_f32" data-lang="Rust" data-name="dirac::mg::TwoGridMg::apply_coarse_f32"
@@ -5445,6 +5445,22 @@ where
         <button data-copy title="Copy code" aria-label="Copy bismuth::dirac::op::clover_site"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
         <pre tabindex="0"><code>pub fn clover_site(cl: &amp;CloverF64, x: &amp;Spinor) -&gt; Spinor</code></pre></div>
           <div class="api-tasks"><a href="../docs/operations/#operator">Apply the full Dirac operator</a></div>
+          </div></details><details class="api-entry" id="dirac-solver-FastStats" data-lang="Rust" data-name="dirac::solver::FastStats"
+          data-terms="Lattice QCD lattice qcd dirac solver batch mrhs multi rhs propagators">
+          <summary><code>solver::FastStats</code> · Rust</summary>
+          <div class="entry-body">
+          <div class="symbol-meta"><span>Rust</span> / Struct
+            <a href="../reference/#dirac-solver-FastStats" class="symbol-link" aria-label="Permalink to dirac::solver::FastStats"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Permalink</span></a>
+          </div>
+          <h2 tabindex="-1">solver::FastStats</h2><p class="symbol-note">Hold the SolveStats of a fast solve and the number of right-hand sides that needed the standard solver.</p>
+          <div class="symbol-actions"><a href="../docs/lattice/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Guide<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+          <div class="listing"><div class="code-head"><span>bismuth::dirac::solver::FastStats</span>
+        <button data-copy title="Copy code" aria-label="Copy bismuth::dirac::solver::FastStats"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>pub struct FastStats {
+    pub stats: SolveStats,
+    pub fallback: usize,
+}</code></pre></div>
+          <div class="api-tasks"><a href="../docs/operations/#many">Solve for multiple sources</a></div>
           </div></details><details class="api-entry" id="dirac-solver-SolveStats" data-lang="Rust" data-name="dirac::solver::SolveStats"
           data-terms="Lattice QCD lattice calculation calculations qcd dirac wilson clover start solver quark propagator batch mrhs multi rhs propagators">
           <summary><code>solver::SolveStats</code> · Rust</summary>
@@ -5502,6 +5518,24 @@ where
     tol: f64,
     max_iters: usize,
 ) -&gt; (Vec&lt;Vec&lt;Spinor&gt;&gt;, SolveStats)</code></pre></div>
+          <div class="api-tasks"><a href="../docs/operations/#many">Solve for multiple sources</a></div>
+          </div></details><details class="api-entry" id="dirac-solver-solve_mrhs_fast" data-lang="Rust" data-name="dirac::solver::solve_mrhs_fast"
+          data-terms="Lattice QCD lattice qcd dirac solver batch mrhs multi rhs propagators">
+          <summary><code>solver::solve_mrhs_fast</code> · Rust</summary>
+          <div class="entry-body">
+          <div class="symbol-meta"><span>Rust</span> / Function
+            <a href="../reference/#dirac-solver-solve_mrhs_fast" class="symbol-link" aria-label="Permalink to dirac::solver::solve_mrhs_fast"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Permalink</span></a>
+          </div>
+          <h2 tabindex="-1">solver::solve_mrhs_fast</h2><p class="symbol-note">Take the arguments of solve_mrhs_bicgstab and try the faster solver of the CPU race first. Every answer is checked, and the standard solver finishes the rest.</p>
+          <div class="symbol-actions"><a href="../docs/lattice/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Guide<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+          <div class="listing"><div class="code-head"><span>bismuth::dirac::solver::solve_mrhs_fast</span>
+        <button data-copy title="Copy code" aria-label="Copy bismuth::dirac::solver::solve_mrhs_fast"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>pub fn solve_mrhs_fast(
+    op: &amp;DiracOp,
+    bs: &amp;[Vec&lt;Spinor&gt;],
+    tol: f64,
+    max_iters: usize,
+) -&gt; (Vec&lt;Vec&lt;Spinor&gt;&gt;, FastStats)</code></pre></div>
           <div class="api-tasks"><a href="../docs/operations/#many">Solve for multiple sources</a></div>
           </div></details><details class="api-entry" id="dirac-solver-solve_single_bicgstab" data-lang="Rust" data-name="dirac::solver::solve_single_bicgstab"
           data-terms="Lattice QCD lattice calculation calculations qcd dirac wilson clover start solver quark propagator">
@@ -10722,6 +10756,28 @@ where
           <div class="listing"><div class="code-head"><span>include/bismuth.h</span>
         <button data-copy title="Copy code" aria-label="Copy include/bismuth.h"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
         <pre tabindex="0"><code>int bismuth_dirac_solve_mrhs(
+    const BismuthDirac *op,
+    int nrhs,
+    const double *rhs_lex,
+    double *sol_lex,
+    double tol,
+    int max_iters,
+    int *out_iters,
+    double *out_max_res
+);</code></pre></div><p>CPU library · <code>libbismuth.so</code> with the <code>capi</code> feature.</p>
+          <div class="api-tasks"><a href="../docs/operations/#cpu-handle">Solve on the CPU from C</a></div>
+          </div></details><details class="api-entry" id="bismuth_dirac_solve_mrhs_fast" data-lang="C" data-name="bismuth_dirac_solve_mrhs_fast"
+          data-terms="Lattice QCD lattice qcd dirac solve c fortran ffi handle capi">
+          <summary><code>bismuth_dirac_solve_mrhs_fast</code> · C</summary>
+          <div class="entry-body">
+          <div class="symbol-meta"><span>C</span> / Function
+            <a href="../reference/#bismuth_dirac_solve_mrhs_fast" class="symbol-link" aria-label="Permalink to bismuth_dirac_solve_mrhs_fast"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Permalink</span></a>
+          </div>
+          <h2 tabindex="-1">bismuth_dirac_solve_mrhs_fast</h2><p class="symbol-note">Take the arguments of bismuth_dirac_solve_mrhs and try the faster solver of the CPU race first. Every answer is checked, and the standard solver finishes the rest.</p>
+          <div class="symbol-actions"><a href="../docs/lattice/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Guide<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+          <div class="listing"><div class="code-head"><span>include/bismuth.h</span>
+        <button data-copy title="Copy code" aria-label="Copy include/bismuth.h"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>int bismuth_dirac_solve_mrhs_fast(
     const BismuthDirac *op,
     int nrhs,
     const double *rhs_lex,
@@ -23040,6 +23096,35 @@ where
     double *out_total_ms
 );</code></pre></div><p>Separate CUDA build · <code>libdirac_gpu.so</code>. This signature uses the native CUDA source types.</p>
           <div class="api-tasks"><a href="../docs/operations/#gpu">Solve a Dirac system on the GPU</a></div>
+          </div></details><details class="api-entry" id="dirac_gpu_solve_duet_f64" data-lang="CUDA" data-name="dirac_gpu_solve_duet_f64"
+          data-terms="CUDA lattice gpu cuda wilson clover solve full schur nvidia">
+          <summary><code>dirac_gpu_solve_duet_f64</code> · CUDA</summary>
+          <div class="entry-body">
+          <div class="symbol-meta"><span>CUDA</span> / Function
+            <a href="../reference/#dirac_gpu_solve_duet_f64" class="symbol-link" aria-label="Permalink to dirac_gpu_solve_duet_f64"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Permalink</span></a>
+          </div>
+          <h2 tabindex="-1">dirac_gpu_solve_duet_f64</h2><p class="symbol-note">Try the GPU solver of the race first, with an optional policy, and give what it does not solve to dirac_gpu_solve_full_f64. The last argument counts those.</p>
+          <div class="symbol-actions"><a href="../docs/lattice/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Guide<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+          <div class="listing"><div class="code-head"><span>gpu/dirac_duet.cuh</span>
+        <button data-copy title="Copy code" aria-label="Copy gpu/dirac_duet.cuh"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
+        <pre tabindex="0"><code>int dirac_gpu_solve_duet_f64(
+    DiracGpuCtx *ctx,
+    int R,
+    int prec_mode,
+    double tol,
+    int max_iters,
+    const double *h_be64,
+    const double *h_bo64,
+    double *h_xe64,
+    double *h_xo64,
+    double *out_max_res,
+    int *out_matvecs,
+    int *out_restarts,
+    double *out_gpu_ms,
+    const DiracDuetPolicy *policy,
+    int *out_fallbacks
+);</code></pre></div><p>Separate CUDA build · <code>libdirac_gpu.so</code>. This signature uses the native CUDA source types.</p>
+          <div class="api-tasks"><a href="../docs/operations/#gpu">Solve a Dirac system on the GPU</a></div>
           </div></details><details class="api-entry" id="dirac_gpu_mg_destroy" data-lang="CUDA" data-name="dirac_gpu_mg_destroy"
           data-terms="CUDA lattice cuda dirac gpu schur preconditioned vcycle">
           <summary><code>dirac_gpu_mg_destroy</code> · CUDA</summary>
@@ -23240,13 +23325,13 @@ where
           <div class="symbol-actions"><a href="../docs/lattice/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Guide<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
           <div class="listing"><div class="code-head"><span>gpu/meson_gpu.cu</span>
         <button data-copy title="Copy code" aria-label="Copy gpu/meson_gpu.cu"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button></div>
-        <pre tabindex="0"><code>void bismuth_gpu_meson(
+        <pre tabindex="0"><code>int bismuth_gpu_meson(
     int N,
-    const Z *f,
-    const Z *r,
+    const double *f,
+    const double *r,
     const double *const *ds,
-    const Z *const *hs,
-    Z *out
+    const double *const *hs,
+    double *out
 );</code></pre></div><p>Separate CUDA build · <code>libmeson_gpu.so</code>. This signature uses the native CUDA source types.</p>
           <div class="api-tasks"><a href="../docs/operations/#gpu-meson">Contract mesons on the GPU</a></div>
           </div></details>
@@ -23255,11 +23340,11 @@ where
               </div>
             </div>
           </div>
-          <div class="ref-revision"><span id="ref-total">1082 symbols</span> · <a href="../project/#version">Revision a3224495</a></div>
+          <div class="ref-revision"><span id="ref-total">1086 symbols</span> · <a href="../project/#version">Revision 258f594a</a></div>
         </section></main>
 <footer><div class="wrap"><div><a class="brand" aria-label="Bismuth home" href="../"><img src="../assets/mark.svg" width="32" height="34" alt=""><span>Bismuth</span></a><p>Dense and sparse linear algebra for Rust.</p></div>
 <nav aria-label="Footer"><a href="../docs/">Get started</a><a href="../project/#contributing">Contributing</a><a href="https://github.com/oussama-lassiri/bismuth">Source <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-<a href="../project/#version">Version a3224495</a></nav></div></footer>
+<a href="../project/#version">Version 258f594a</a></nav></div></footer>
 <dialog id="finder" aria-label="Search documentation"><div class="search-bar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l5 5 M10.5 18.5a8 8 0 1 1 0-16 8 8 0 1 1 0 16"/></svg>
 <input id="query" type="search" autocomplete="off" aria-label="Search all guides, examples and APIs" placeholder="Search guides, examples and APIs">
 <button data-close aria-label="Close search"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div>
